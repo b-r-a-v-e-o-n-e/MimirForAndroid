@@ -72,6 +72,7 @@ class App: Application() {
 
     override fun onCreate() {
         super.onCreate()
+        ThemePrefs.apply(this)
 
         // Install global exception handler
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->

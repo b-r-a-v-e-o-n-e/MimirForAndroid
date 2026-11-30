@@ -662,6 +662,7 @@ class GroupChatActivity : BaseChatActivity() {
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
+        if (item.itemId == BaseActivity.MENU_THEME_TOGGLE) return super.onOptionsItemSelected(item)
         return when (item.itemId) {
             R.id.add_member -> {
                 openContactSelector()

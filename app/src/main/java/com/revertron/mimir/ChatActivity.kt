@@ -471,6 +471,7 @@ class ChatActivity : BaseChatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == BaseActivity.MENU_THEME_TOGGLE) return super.onOptionsItemSelected(item)
         when (item.itemId) {
             R.id.contact_call -> {
                 checkAndRequestAudioPermission()
@@ -498,6 +499,7 @@ class ChatActivity : BaseChatActivity() {
     }
 
     override fun onMenuItemClick(item: MenuItem?): Boolean {
+        if (item?.itemId == BaseActivity.MENU_THEME_TOGGLE) return super.onOptionsItemSelected(item)
         Log.i(TAG, "Clicked on ${item?.itemId}")
         when (item?.itemId) {
             R.id.contact_call -> {

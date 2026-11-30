@@ -198,6 +198,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     @Suppress("NAME_SHADOWING")
     @SuppressLint("NotifyDataSetChanged")
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == BaseActivity.MENU_THEME_TOGGLE) return super.onOptionsItemSelected(item)
         when (item.itemId) {
             R.id.plus -> {
                 val intent = Intent(this, AddContactActivity::class.java)
