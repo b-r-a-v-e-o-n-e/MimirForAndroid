@@ -20,30 +20,48 @@ jobs:
     env:
       REQUESTED_SDK: ${{ inputs.compile_sdk || 'auto' }}
     steps:
+      - name: Initialize diagnostic report
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mimir-ci-report"
+          {
+            echo "Run: $GITHUB_RUN_ID / attempt $GITHUB_RUN_ATTEMPT"
+            echo "Commit: $GITHUB_SHA"
+            echo "Runner: $RUNNER_OS / $RUNNER_ARCH"
+            echo "Requested SDK: $REQUESTED_SDK"
+          } | tee "$RUNNER_TEMP/mimir-ci-report/environment.txt"
       - name: Checkout including submodules
-        uses: actions/checkout@v4
+        id: checkout
+        uses: actions/checkout@v5
         with:
           submodules: recursive
           lfs: true
           persist-credentials: false
       - name: Java 17
-        uses: actions/setup-java@v4
+        id: java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
       - name: Android SDK
-        uses: android-actions/setup-android@v3
+        id: android_sdk
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
       - name: Inspect project and install SDK
+        id: inspect
         shell: bash
         run: |
-          mkdir -p ci-report
-          python3 -m unittest discover -s tools -p "test_*.py"
-          python3 tools/android-ci.py inspect --root . --sdk "$REQUESTED_SDK" | tee ci-report/source.txt
+          set -euo pipefail
+          report="$RUNNER_TEMP/mimir-ci-report"
+          python3 -m unittest discover -s tools -p "test_*.py" 2>&1 | tee "$report/ci-tests.txt"
+          python3 tools/android-ci.py inspect --root . --sdk "$REQUESTED_SDK" 2>&1 | tee "$report/source.txt"
           sdk=$(python3 tools/android-ci.py sdk --root . --sdk "$REQUESTED_SDK")
-          sdkmanager "platforms;android-$sdk" "platform-tools"
+          sdkmanager "platforms;android-$sdk" "platform-tools" 2>&1 | tee "$report/sdk.txt"
           test -f gradlew
           chmod +x gradlew
       - name: Use persistent debug signing key when configured
+        id: signing
         if: github.event_name != 'pull_request'
         shell: bash
         env:
@@ -55,31 +73,61 @@ jobs:
             printf '%s' "$MIMIR_DEBUG_KEYSTORE_BASE64" | base64 -d > "$HOME/.android/debug.keystore"
           fi
       - name: Build debug APK
+        id: build
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee ci-report/build.txt
+          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee "$RUNNER_TEMP/mimir-ci-report/build.txt"
       - name: Check APK and native core
-        shell: bash
-        run: python3 tools/android-ci.py verify --root . | tee ci-report/apk.txt
-      - name: Run unit tests
+        id: verify
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace testDebugUnitTest 2>&1 | tee ci-report/tests.txt
+          python3 tools/android-ci.py verify --root . 2>&1 | tee "$RUNNER_TEMP/mimir-ci-report/apk.txt"
+      - name: Run unit tests
+        id: tests
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace testDebugUnitTest 2>&1 | tee "$RUNNER_TEMP/mimir-ci-report/tests.txt"
       - name: Upload verified APK
+        id: apk_upload
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Mimir-Android-debug
           path: app/build/outputs/apk/debug/**/*.apk
           if-no-files-found: error
+      - name: Finalize diagnostic report
+        if: always()
+        shell: bash
+        env:
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          JAVA: ${{ steps.java.outcome }}
+          ANDROID_SDK: ${{ steps.android_sdk.outcome }}
+          INSPECT: ${{ steps.inspect.outcome }}
+          SIGNING: ${{ steps.signing.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          VERIFY: ${{ steps.verify.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          APK_UPLOAD: ${{ steps.apk_upload.outcome }}
+        run: |
+          report="$RUNNER_TEMP/mimir-ci-report"
+          mkdir -p "$report"
+          {
+            echo "Mimir Android CI 0.2 - step outcomes"
+            for step in CHECKOUT JAVA ANDROID_SDK INSPECT SIGNING BUILD VERIFY TESTS APK_UPLOAD; do
+              printf '%s: %s\n' "$step" "${!step:-not-run}"
+            done
+            echo "For setup-action failures, expand the failed step in the GitHub job log."
+          } | tee "$report/status.txt"
+          if [ -d app/build/test-results ]; then
+            cp -R app/build/test-results "$report/test-results"
+          fi
       - name: Upload diagnostic logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Mimir-Android-diagnostics
-          path: |
-            ci-report/
-            app/build/test-results/
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/mimir-ci-report/
+          if-no-files-found: error
