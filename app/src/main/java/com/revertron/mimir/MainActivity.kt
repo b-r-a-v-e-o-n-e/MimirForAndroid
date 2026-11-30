@@ -200,6 +200,10 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == BaseActivity.MENU_THEME_TOGGLE) return super.onOptionsItemSelected(item)
         when (item.itemId) {
+            R.id.custom_quick_qr -> {
+                startActivity(Intent(this, AddContactActivity::class.java).putExtra("scan_qr", true), animFromRight.toBundle())
+                return true
+            }
             R.id.plus -> {
                 val intent = Intent(this, AddContactActivity::class.java)
                 startActivity(intent, animFromRight.toBundle())
@@ -478,6 +482,10 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
                     showShortSnackbar(R.string.copied_to_clipboard)
                     true
                 }
+                R.id.clear_history -> {
+                    showClearContactHistoryConfirmDialog(contact)
+                    true
+                }
                 R.id.remove_contact -> {
                     showRemoveContactConfirmDialog(contact)
                     true
@@ -551,6 +559,36 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
         getMimir().setGroupChatMuted(groupChat.chatId, newMuted)
         val message = if (newMuted) getString(R.string.mute_group) else getString(R.string.unmute_group)
         showShortSnackbar(message)
+    }
+
+    private fun showClearContactHistoryConfirmDialog(contact: Contact) {
+        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        AlertDialog.Builder(wrapper)
+            .setTitle(getString(R.string.clear_history))
+            .setMessage(getString(R.string.clear_history_confirm_text))
+            .setIcon(R.drawable.ic_clean_chat_outline)
+            .setPositiveButton(getString(R.string.clear)) { _, _ ->
+                Thread {
+                    try {
+                        val attachments = getMimir().clearContactHistory(contact.id)
+                        val filesDir = File(filesDir, "files")
+                        val cacheFilesDir = File(cacheDir, "files")
+                        for (name in attachments) {
+                            File(filesDir, name).delete()
+                            File(cacheFilesDir, name).delete()
+                        }
+                        runOnUiThread {
+                            refreshContacts()
+                            showShortSnackbar(R.string.history_cleared)
+                        }
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Error clearing history", e)
+                        runOnUiThread { showShortSnackbar(R.string.error_clearing_history) }
+                    }
+                }.start()
+            }
+            .setNegativeButton(getString(R.string.cancel), null)
+            .show()
     }
 
     private fun showRemoveContactConfirmDialog(contact: Contact) {

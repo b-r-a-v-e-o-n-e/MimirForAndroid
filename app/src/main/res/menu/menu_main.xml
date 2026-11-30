@@ -6,6 +6,11 @@
         android:title="@string/action_add_contact"
         android:icon="@drawable/ic_contact_add"
         app:showAsAction="always" />
+    <item android:id="@+id/custom_quick_qr"
+        android:orderInCategory="1"
+        android:title="@string/custom_scan_qr"
+        android:icon="@drawable/custom_ic_quick_qr"
+        app:showAsAction="ifRoom" />
     <item android:id="@+id/contact_requests"
         android:orderInCategory="2"
         android:title="@string/contact_requests"

@@ -30,70 +30,115 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="4dp"
-                android:text="@string/contact_name" />
-
-            <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/contact_name"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/contact_name_hint"
-                android:inputType="textPersonName"
-                android:maxLines="1" />
+                app:cardCornerRadius="18dp"
+                app:cardUseCompatPadding="true">
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="4dp"
-                android:text="@string/contact_pubkey" />
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
-            <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/contact_pubkey"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/contact_pubkey_hint"
-                android:inputType="textNoSuggestions"
-                android:maxLines="2" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="Add a contact by public key, QR camera scan or QR image."
+                        android:textAppearance="@style/TextAppearance.AppCompat.Caption" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/custom_scan_qr"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/custom_scan_qr" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:text="@string/contact_name"
+                        android:textStyle="bold" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/custom_qr_image"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/custom_qr_image" />
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/contact_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_rounded_field"
+                        android:hint="@string/contact_name_hint"
+                        android:inputType="textPersonName"
+                        android:maxLines="1"
+                        android:padding="14dp" />
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="4dp"
-                android:text="@string/contact_request_message" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="4dp"
+                        android:text="@string/contact_pubkey"
+                        android:textStyle="bold" />
 
-            <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/contact_message"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/contact_request_message_hint"
-                android:inputType="textMultiLine"
-                android:minLines="2"
-                android:maxLines="5"
-                android:gravity="top" />
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/contact_pubkey"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_rounded_field"
+                        android:hint="@string/contact_pubkey_hint"
+                        android:inputType="textNoSuggestions"
+                        android:maxLines="2"
+                        android:minHeight="56dp"
+                        android:padding="14dp" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_add"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/add_and_send_request" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/custom_scan_qr"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/custom_scan_qr"
+                        android:textAllCaps="false"
+                        app:cornerRadius="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/custom_qr_image"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/custom_qr_image"
+                        android:textAllCaps="false"
+                        app:cornerRadius="14dp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="4dp"
+                        android:text="@string/contact_request_message"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/contact_message"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_rounded_field"
+                        android:gravity="top"
+                        android:hint="@string/contact_request_message_hint"
+                        android:inputType="textMultiLine"
+                        android:maxLines="5"
+                        android:minHeight="96dp"
+                        android:minLines="2"
+                        android:padding="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_add"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:minHeight="52dp"
+                        android:text="@string/add_and_send_request"
+                        android:textAllCaps="false"
+                        app:cornerRadius="16dp" />
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+            </com.google.android.material.card.MaterialCardView>
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 

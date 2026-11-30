@@ -57,10 +57,13 @@ class AddContactActivity : BaseActivity() {
         findViewById<MaterialButton>(R.id.custom_scan_qr).setOnClickListener {
             try {
                 scanQr.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                    .setPrompt(getString(R.string.custom_scan_qr)).setBeepEnabled(false).setOrientationLocked(false))
+                    .setPrompt(getString(R.string.custom_scan_qr)).setBeepEnabled(false).setCaptureActivity(PortraitQrCaptureActivity::class.java).setOrientationLocked(true))
             } catch (e: Exception) { showSnackbar(R.string.custom_qr_invalid) }
         }
         findViewById<MaterialButton>(R.id.custom_qr_image).setOnClickListener { pickQr.launch("image/*") }
+        if (savedInstanceState == null && intent.getBooleanExtra("scan_qr", false)) {
+            findViewById<MaterialButton>(R.id.custom_scan_qr).performClick()
+        }
 
         findViewById<MaterialButton>(R.id.btn_add).setOnClickListener {
             val name = nameField.text.toString().trim()
