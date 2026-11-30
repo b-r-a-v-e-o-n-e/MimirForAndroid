@@ -291,53 +291,26 @@ fun loadSquareAvatar(context: Context, uri: Uri, maxSize: Int): Bitmap? {
         return rotateBitmapAccordingToExif(bmp, uri, cr)
     }
 
-    val shortEdge = min(w, h)
-    val scaleFactor = shortEdge / maxSize        // integer scale
-    val sampleSize = scaleFactor.coerceAtLeast(1)
-
-    /* ---------------------------------------------------------------------
-       2. Decode *with* sampling
-       ------------------------------------------------------------------ */
-    val o2 = BitmapFactory.Options().apply {
-        inSampleSize = sampleSize
-        inPreferredConfig = Bitmap.Config.ARGB_8888
+    // Limit both dimensions before decoding. Crop before scaling, avoiding huge panoramas.
+    var sampleSize = 1
+    while (maxOf(w, h) / sampleSize > 4096 || min(w, h) / sampleSize >= maxSize * 2) {
+        sampleSize *= 2
     }
-    val bmp = cr.openInputStream(uri).use { ins ->
-        BitmapFactory.decodeStream(ins, null, o2)
+    val bmp = cr.openInputStream(uri)?.use { ins ->
+        BitmapFactory.decodeStream(ins, null, BitmapFactory.Options().apply {
+            inSampleSize = sampleSize
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        })
     } ?: return null
-
-    /* ---------------------------------------------------------------------
-       2.5. Rotate according to EXIF orientation if needed
-       ------------------------------------------------------------------ */
     val rotated = rotateBitmapAccordingToExif(bmp, uri, cr)
+    val cropSize = min(rotated.width, rotated.height)
+    val cropped = Bitmap.createBitmap(rotated, (rotated.width - cropSize) / 2,
+        (rotated.height - cropSize) / 2, cropSize, cropSize)
+    val avatar = Bitmap.createScaledBitmap(cropped, maxSize, maxSize, true)
+    // Android may return the input instance for a no-op crop or scale.
+    if (cropped !== avatar && cropped !== rotated) cropped.recycle()
+    if (rotated !== avatar) rotated.recycle()
 
-    /* ---------------------------------------------------------------------
-       3. Fine-scale so that the *smaller* side becomes exactly maxSize
-       ------------------------------------------------------------------ */
-    val scale = maxSize.toFloat() / min(rotated.width, rotated.height)
-    val matrix = Matrix().apply { postScale(scale, scale) }
-
-    val scaled = Bitmap.createBitmap(
-        rotated, 0, 0, rotated.width, rotated.height, matrix, true
-    )
-
-    /* ---------------------------------------------------------------------
-       4. Centre-crop to square
-       ------------------------------------------------------------------ */
-    val cropSize = min(scaled.width, scaled.height)
-    val cropX = (scaled.width - cropSize) / 2
-    val cropY = (scaled.height - cropSize) / 2
-
-    val avatar = Bitmap.createBitmap(
-        scaled, cropX, cropY, cropSize, cropSize
-    )
-
-    /* ---------------------------------------------------------------------
-       5. Clean up intermediate bitmaps
-       ------------------------------------------------------------------ */
-    if (bmp != rotated) bmp.recycle()
-    if (scaled != rotated) scaled.recycle()
-    if (rotated != avatar) rotated.recycle()
     return avatar
 }
 

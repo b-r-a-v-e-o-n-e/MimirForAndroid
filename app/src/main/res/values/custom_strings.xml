@@ -1,0 +1,18 @@
+<resources>
+    <string name="custom_emoji">Emoji</string>
+    <string name="custom_emoji_recent">Recent</string>
+    <string name="custom_emoji_faces">Faces</string>
+    <string name="custom_emoji_gestures">Gestures</string>
+    <string name="custom_emoji_symbols">Symbols</string>
+    <string name="custom_emoji_nature">Nature and objects</string>
+    <string name="custom_emoji_limit">Message is too long</string>
+    <string name="custom_scan_qr">Scan contact QR</string>
+    <string name="custom_qr_image">Read QR from image</string>
+    <string name="custom_qr_invalid">No valid Mimir contact QR found</string>
+    <string name="custom_qr_review">Review the contact before adding</string>
+    <string name="custom_avatar_gallery">Choose profile photo</string>
+    <string name="custom_avatar_camera">Take a profile photo</string>
+    <string name="custom_avatar_preview">Profile photo preview</string>
+    <string name="custom_avatar_saved">Profile photo saved</string>
+    <string name="custom_avatar_too_large">Photo cannot be compressed to 48 KiB</string>
+</resources>

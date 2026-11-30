@@ -128,6 +128,11 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
 
     override fun onResume() {
         super.onResume()
+        val account = getMimir().getAccount(1)
+        avatarDrawable = loadRoundedAvatar(this, account?.avatar)
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        if (avatarDrawable != null) toolbar.navigationIcon = avatarDrawable
+        else toolbar.setNavigationIcon(R.drawable.contact_no_avatar_small)
         val recycler = findViewById<RecyclerView>(R.id.contacts_list)
         if (recycler.adapter == null) {
             val chatList = getChatList()

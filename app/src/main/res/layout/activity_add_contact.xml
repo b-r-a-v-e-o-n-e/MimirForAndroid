@@ -59,6 +59,18 @@
                 android:inputType="textNoSuggestions"
                 android:maxLines="2" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/custom_scan_qr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/custom_scan_qr" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/custom_qr_image"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/custom_qr_image" />
+
             <androidx.appcompat.widget.AppCompatTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

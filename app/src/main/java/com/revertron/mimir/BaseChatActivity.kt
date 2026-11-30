@@ -225,6 +225,9 @@ abstract class BaseChatActivity : BaseActivity(), Toolbar.OnMenuItemClickListene
         recordMode = PreferenceManager.getDefaultSharedPreferences(this)
             .getInt(PREF_RECORD_MODE, RECORD_MODE_VOICE)
         setupMessageInput()
+        findViewById<View>(R.id.custom_emoji_button).setOnClickListener {
+            showComposerEmojiPicker(findViewById(R.id.message_edit))
+        }
 
         myName = getMimir().getAccount(1)?.name ?: ""
         // UI is updated via LocalBroadcastManager receivers.

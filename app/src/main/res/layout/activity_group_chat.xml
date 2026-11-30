@@ -278,6 +278,18 @@
                 android:layout_marginBottom="8dp"
                 android:layout_gravity="bottom" />
 
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/custom_emoji_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="8dp"
+                android:layout_gravity="bottom"
+                android:padding="8dp"
+                android:background="@drawable/button_rounded"
+                android:contentDescription="@string/custom_emoji"
+                app:srcCompat="@drawable/custom_ic_emoji" />
+
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/message_edit"
                 android:layout_width="0dp"

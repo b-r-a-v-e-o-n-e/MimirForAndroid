@@ -11,7 +11,13 @@ import android.view.View
 import androidx.appcompat.widget.AppCompatEditText
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.appcompat.widget.Toolbar
-import com.revertron.mimir.BaseChatActivity.Companion.PICK_IMAGE_REQUEST_CODE
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import android.graphics.Canvas
+import android.graphics.Color
+import android.widget.ImageView
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
 import org.bouncycastle.util.encoders.Hex
 import uniffi.mimir.StoredAccount
 import java.io.ByteArrayOutputStream
@@ -23,6 +29,76 @@ class AccountsActivity: BaseActivity(), Toolbar.OnMenuItemClickListener {
     lateinit var accountInfo: StoredAccount
     lateinit var myNameEdit: AppCompatEditText
     lateinit var myDescriptionEdit: AppCompatEditText
+
+    private val gallery = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) prepareAvatar { loadSquareAvatar(applicationContext, uri, 256) }
+    }
+    private val camera = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
+        if (bitmap != null) prepareAvatar {
+            val side = minOf(bitmap.width, bitmap.height)
+            val crop = Bitmap.createBitmap(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side)
+            Bitmap.createScaledBitmap(crop, 256, 256, true)
+        }
+    }
+    private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) launchCamera() else showSnackbar(R.string.camera_permission_required)
+    }
+
+    private fun launchCamera() {
+        try { camera.launch(null) } catch (e: Exception) {
+            Log.w("AccountsActivity", "Cannot open camera", e)
+            showSnackbar(R.string.error_loading_avatar_picture)
+        }
+    }
+
+    private fun prepareAvatar(load: () -> Bitmap?) {
+        Thread {
+            try {
+                val bmp = load() ?: error("Cannot decode avatar")
+                val opaque = Bitmap.createBitmap(bmp.width, bmp.height, Bitmap.Config.ARGB_8888)
+                Canvas(opaque).apply { drawColor(Color.WHITE); drawBitmap(bmp, 0f, 0f, null) }
+                val bytes = (95 downTo 35 step 5).firstNotNullOfOrNull { quality ->
+                    val out = ByteArrayOutputStream()
+                    if (opaque.compress(Bitmap.CompressFormat.JPEG, quality, out) && out.size() <= 48 * 1024) out.toByteArray() else null
+                }
+                bmp.recycle(); opaque.recycle()
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    if (bytes == null) showSnackbar(R.string.custom_avatar_too_large) else previewAvatar(bytes)
+                }
+            } catch (e: Exception) {
+                Log.e("AccountsActivity", "Avatar preparation failed", e)
+                runOnUiThread { if (!isFinishing && !isDestroyed) showSnackbar(R.string.error_loading_avatar_picture) }
+            }
+        }.start()
+    }
+
+    private fun previewAvatar(bytes: ByteArray) {
+        val preview = ImageView(this).apply {
+            setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
+            adjustViewBounds = true; scaleType = ImageView.ScaleType.FIT_CENTER
+            maxHeight = (256 * resources.displayMetrics.density).toInt()
+        }
+        AlertDialog.Builder(this).setTitle(R.string.custom_avatar_preview).setView(preview)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok) { _, _ -> saveAvatar(bytes) }.show()
+    }
+
+    private fun saveAvatar(bytes: ByteArray) {
+        Thread {
+            try {
+                val path = getMimir().updateAccountAvatar(accountNumber, bytes)
+                val saved = loadRoundedAvatar(this, path, 128, 8) ?: error("Stored avatar not readable")
+                runOnUiThread { if (!isFinishing && !isDestroyed) {
+                    findViewById<AppCompatImageView>(R.id.avatar).setImageDrawable(saved)
+                    showShortSnackbar(R.string.custom_avatar_saved)
+                } }
+            } catch (e: Exception) {
+                Log.e("AccountsActivity", "Avatar save failed", e)
+                runOnUiThread { if (!isFinishing && !isDestroyed) showSnackbar(R.string.error_loading_avatar_picture) }
+            }
+        }.start()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,8 +119,19 @@ class AccountsActivity: BaseActivity(), Toolbar.OnMenuItemClickListener {
             avatarView.setImageDrawable(avatar)
         }
         avatarView.setOnClickListener {
-            selectPicture()
+            gallery.launch("image/*")
         }
+
+        findViewById<View>(R.id.camera_button).apply {
+            contentDescription = getString(R.string.custom_avatar_camera)
+            setOnClickListener {
+                if (ContextCompat.checkSelfPermission(this@AccountsActivity, android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) launchCamera()
+                else cameraPermission.launch(android.Manifest.permission.CAMERA)
+            }
+        }
+        // Core removal semantics are not documented in the bundled bindings. Do not send empty bytes.
+        findViewById<View>(R.id.delete_button).visibility = View.GONE
+        avatarView.contentDescription = getString(R.string.custom_avatar_gallery)
 
         myNameEdit = findViewById(R.id.contact_name)
         myNameEdit.setText(name)
@@ -116,43 +203,4 @@ class AccountsActivity: BaseActivity(), Toolbar.OnMenuItemClickListener {
         return true
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == PICK_IMAGE_REQUEST_CODE && resultCode == RESULT_OK) {
-            if (data == null || data.data == null) {
-                Log.e(ChatActivity.Companion.TAG, "Error getting picture")
-                return
-            }
-            val selectedPictureUri = data.data!!
-            Thread {
-                val bmp = loadSquareAvatar(this.applicationContext, selectedPictureUri, 256)
-                if (bmp != null) {
-                    // Preserve alpha (PNG) when the source had transparency; otherwise
-                    // use JPEG for tighter compression. Bytes go straight to Rust —
-                    // it writes its own canonical copy under <data_dir>/avatars/.
-                    val bos = ByteArrayOutputStream()
-                    if (bmp.hasAlpha()) {
-                        bmp.compress(Bitmap.CompressFormat.PNG, 100, bos)
-                    } else {
-                        bmp.compress(Bitmap.CompressFormat.JPEG, 95, bos)
-                    }
-                    getMimir().updateAccountAvatar(accountNumber, bos.toByteArray())
-                    runOnUiThread {
-                        val avatarView = findViewById<AppCompatImageView>(R.id.avatar)
-                        avatarView.setImageBitmap(bmp)
-                    }
-                } else {
-                    runOnUiThread {
-                        showSnackbar(R.string.error_loading_avatar_picture)
-                    }
-                }
-            }.start()
-        }
-    }
-
-    private fun selectPicture() {
-        val intent = Intent(Intent.ACTION_PICK)
-        intent.type = "image/*"
-        startActivityForResult(intent, PICK_IMAGE_REQUEST_CODE)
-    }
 }
