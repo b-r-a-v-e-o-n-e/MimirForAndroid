@@ -95,7 +95,8 @@ val KNOWN_MESSAGE_TYPES = setOf(0, 1, 2, 3, MSG_TYPE_VIDEO_MESSAGE, MSG_TYPE_REA
 /** True if [type] is a stored message type this client version cannot render. */
 fun isUnsupportedMessageType(type: Int): Boolean = type !in KNOWN_MESSAGE_TYPES
 
-const val UPDATE_SERVER = "https://update.mimir.im"
+const val UPDATE_SERVER = "https://github.com/b-r-a-v-e-o-n-e/MimirForAndroid/releases"
+const val UPDATE_RELEASE_API = "https://api.github.com/repos/b-r-a-v-e-o-n-e/MimirForAndroid/releases/latest"
 const val IP_CACHE_DEFAULT_TTL = 900
 
 /**
@@ -105,61 +106,62 @@ const val IP_CACHE_DEFAULT_TTL = 900
 fun checkUpdates(context: Context, forced: Boolean = false): Boolean {
     val TAG = "checkUpdates"
 
-    val url = URL("$UPDATE_SERVER/versions")
-
     try {
         TrafficStats.setThreadStatsTag(12345)
-        val conn = url.openConnection() as HttpURLConnection
-        conn.requestMethod = "GET"
-        conn.connectTimeout = 10_000
-        conn.readTimeout = 10_000
-        conn.setRequestProperty("Accept", "application/json")
+        val conn = (URL(UPDATE_RELEASE_API).openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 10_000
+            readTimeout = 10_000
+            setRequestProperty("Accept", "application/vnd.github+json")
+            setRequestProperty("X-GitHub-Api-Version", "2022-11-28")
+            setRequestProperty("User-Agent", "YggChat-Android/${BuildConfig.VERSION_NAME}")
+        }
 
         if (conn.responseCode != HttpURLConnection.HTTP_OK) {
-            Log.i(TAG, "Server returned ${conn.responseCode}")
-            return false
+            val status = conn.responseCode
+            conn.disconnect()
+            if (forced) context.showSnackbar(if (status == 404) context.getString(R.string.already_last_version) else context.getString(R.string.error_checking_updates, "HTTP $status"))
+            return status == 404
         }
 
         val body = conn.inputStream.bufferedReader().use { it.readText() }
         conn.disconnect()
 
-        val root = JSONArray(body)
-        var newestVersion: String? = null
-        var newestDesc: String? = null
-        var newestApkPath: String? = null
-        var newestCode = Version(0, 0, 0)
-        val (lang, tag) = getSystemLocale()
+        val root = JSONObject(body)
+        val newestVersion = root.optString("tag_name").trim().trimStart('v', 'V')
+        val newestCode = Version.parse(newestVersion)
+        val newestDesc = root.optString("body").ifBlank {
+            context.getString(R.string.update_release_notes_fallback)
+        }
 
-        for (i in 0 until root.length()) {
-            val obj = root.getJSONObject(i)
-            val ver = obj.getString("version")
-            val code = Version.parse(ver)
-            if (code > newestCode) {
-                newestCode = code
-                newestVersion = ver
-                var desc = obj.optString("description_$tag")
-                if (desc == null || desc.isEmpty())
-                    desc = obj.optString("description_$lang")
-                if (desc == null || desc.isEmpty())
-                    desc = obj.optString("description")
-                newestDesc = desc
-                newestApkPath = obj.getString("apk_path")
+        var newestApkUrl: String? = null
+        val assets = root.optJSONArray("assets") ?: JSONArray()
+        for (i in 0 until assets.length()) {
+            val obj = assets.optJSONObject(i) ?: continue
+            val name = obj.optString("name")
+            val url = obj.optString("browser_download_url")
+            if (name.endsWith(".apk", ignoreCase = true) && url.startsWith("$UPDATE_SERVER/download/") && url.endsWith(".apk", ignoreCase = true)) {
+                newestApkUrl = url
+                break
             }
+        }
+        if (newestApkUrl == null) {
+            newestApkUrl = root.optString("html_url").takeIf { it.isNotBlank() } ?: UPDATE_SERVER
         }
 
         Log.i(TAG, "Newest version found: $newestVersion")
 
-        val current = Version.parse(BuildConfig.VERSION_NAME)
-        if (newestCode > current && newestVersion != null) {
+        val current = Version.parse(BuildConfig.VERSION_NAME.substringBefore("-"))
+        if (newestCode > current && newestVersion.isNotBlank()) {
             Log.i(TAG, "Found new version: $newestVersion")
-            NotificationHelper.showUpdateAvailableNotification(context, newestCode, newestDesc!!, newestApkPath!!, !forced)
+            NotificationHelper.showUpdateAvailableNotification(context, newestCode, newestDesc, newestApkUrl, !forced)
         } else if (forced) {
             context.showSnackbar(R.string.already_last_version)
         }
         return true
     } catch (e: Exception) {
         if (forced) {
-            val message: String = e.localizedMessage ?: e.message!!
+            val message: String = e.localizedMessage ?: e.message ?: "Unknown error"
             val text = context.getString(R.string.error_checking_updates, message)
             context.showSnackbar(text)
         }
@@ -1114,69 +1116,69 @@ fun getAvatarColor(pubkey: ByteArray): Int {
 }
 
 private val darkColors = arrayOf(
-    0xFF2F4F4F, // Dark slate gray
-    0xFF4682B4, // Steel blue
-    0xFF556B2F, // Dark olive green
-    0xFFBDB76B, // Dark khaki
-    0xFF8FBC8F, // Dark sea green
-    0xFF66CDAA, // Medium aquamarine
-    0xFF0000CD, // Medium blue
-    0xFF9370DB, // Medium purple
-    0xFF3CB371, // Medium sea green
-    0xFF7B68EE, // Medium slate blue
-    0xFF00FA9A, // Medium spring green
-    0xFF48D1CC, // Medium turquoise
-    0xFF6B8E23, // Olive drab
-    0xFF98FB98, // Pale green
-    0xFFAFEEEE, // Pale turquoise
-    0xFFB8860B, // Dark goldenrod
-    0xFF006400, // Dark green
-    0xFFA9A9A9, // Dark grey
-    0xFFFF8C00, // Dark orange
-    0xFF9932CC, // Dark orchid
-    0xFFE9967A, // Dark salmon
-    0xFF00CED1, // Dark turquoise
-    0xFF9400D3, // Dark violet
-    0xFF00BFFF, // Deep sky blue
-    0xFF696969, // Dim gray
-    0xFF228B22, // Forest green
-    0xFFFFD700, // Gold
-    0xFFADFF2F, // Green yellow
-    0xFFADD8E6, // Light blue
-    0xFF90EE90  // Light green
+    0xFF203A5C,
+    0xFF2F5C8A,
+    0xFF3B6EA5,
+    0xFF467CC7,
+    0xFF4D8FE8,
+    0xFF3F6BA6,
+    0xFF31527A,
+    0xFF6A4FB3,
+    0xFF516FBF,
+    0xFF5F82D1,
+    0xFF3D7DB2,
+    0xFF537D99,
+    0xFF4E74C7,
+    0xFF7A63C8,
+    0xFF5878A7,
+    0xFF8666C3,
+    0xFF5D8AD9,
+    0xFF6F7C91,
+    0xFF3F90D6,
+    0xFF6988C6,
+    0xFF7E9DD8,
+    0xFF5A74B8,
+    0xFF8B75D5,
+    0xFF2D9CDB,
+    0xFF6A7487,
+    0xFF436AA8,
+    0xFF4B80E0,
+    0xFF89A7E0,
+    0xFF7BA7E8,
+    0xFF6C96D5
 )
 
 private val lightColors = arrayOf(
-    0xFF6F8F8F, // light slate gray
-    0xFF8FB2D4, // light steel blue
-    0xFF95AB5F, // light olive green
-    0xFFFDF7BB, // light khaki
-    0xFFCFFCCF, // light sea green
-    0xFFA6EDE6, // light aquamarine
-    0xFF5151FF, // light medium blue
-    0xFFD3A0FF, // light medium purple
-    0xFF7CD7A1, // light sea green
-    0xFFAB98FF, // light slate blue
-    0xFF52FFBA, // light spring green
-    0xFF8AF1EC, // light turquoise
-    0xFFABCE63, // light olive drab
-    0xFFD8FFD8, // light pale green
-    0xFFCFFFFF, // light pale turquoise
-    0xFFF8C64B, // light goldenrod
-    0xFF4E9E4E, // light dark green
-    0xFFE9E9E9, // light grey
-    0xFFFFBD4D, // light orange
-    0xFFBD6CFF, // light orchid
-    0xFFFFD6BB, // light salmon
-    0xFF52EFF1, // light turquoise
-    0xFFD44CFF, // light violet
-    0xFF52DFFF, // light sky blue
-    0xFFA9A9A9, // light dim gray
-    0xFF62BB62, // light forest green
-    0xFFFFE755, // light gold
-    0xFFCDFF6F, // light green yellow
-    0xFFCDE8FF, // lighter blue
-    0xFFB0FFB0  // lighter green
+    0xFF8BA9CD,
+    0xFF9CC0E2,
+    0xFFAACAF0,
+    0xFFB6D6FF,
+    0xFF9CCBFF,
+    0xFFB8D7F7,
+    0xFF9ABAE0,
+    0xFFD3BFFF,
+    0xFFAEC8FF,
+    0xFFBED2FF,
+    0xFFAEDFFF,
+    0xFFB7D4E8,
+    0xFFB2CCFF,
+    0xFFD8CCFF,
+    0xFFC5D7F1,
+    0xFFE2D5FF,
+    0xFFC8DEFF,
+    0xFFE6EBF2,
+    0xFFC8E6FF,
+    0xFFD1E0FF,
+    0xFFE0E9FF,
+    0xFFC8D8FF,
+    0xFFE4D8FF,
+    0xFFBFE8FF,
+    0xFFD5DAE3,
+    0xFFBCD2F5,
+    0xFFC9DDFF,
+    0xFFE7F0FF,
+    0xFFD8EAFF,
+    0xFFCFE2FF
 )
 
 enum class State {

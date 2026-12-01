@@ -34,8 +34,8 @@ class ContactActivity: BaseActivity() {
         val id = getMimir().getContactId(pubkey)
         val contact = getMimir().getContact(id)
         val avatarView = findViewById<AppCompatImageView>(R.id.avatar)
-        val avatarDrawable = loadRoundedAvatar(this, contact?.avatar, 128, 8)
-        avatarView.setImageDrawable(avatarDrawable ?: createPlaceholderAvatar(this, name, pubkey, 128, 24))
+        val avatarDrawable = loadRoundedAvatar(this, contact?.avatar, 128, 64)
+        avatarView.setImageDrawable(avatarDrawable ?: createPlaceholderAvatar(this, name, pubkey, 128, 64))
 
         // Set contact name in header
         findViewById<AppCompatTextView>(R.id.contact_name).text = name

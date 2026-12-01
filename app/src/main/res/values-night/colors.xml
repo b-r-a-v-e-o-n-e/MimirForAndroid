@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="surface_app_bg">#FF0C1421</color>
-    <color name="surface_card">#FF142033</color>
-    <color name="surface_card_alt">#FF1A2940</color>
-    <color name="surface_stroke">#FF26344B</color>
-    <color name="surface_pressed">#FF20314B</color>
-    <color name="surface_text_secondary">#FF9AA8BB</color>
-    <color name="toolbar_bg">#FF0F1A2B</color>
+    <color name="surface_app_bg">#FF17212B</color>
+    <color name="profile_header_bg">#FF2A76C8</color>
+    <color name="surface_card">#FF182533</color>
+    <color name="surface_card_alt">#FF202B36</color>
+    <color name="surface_stroke">#FF243342</color>
+    <color name="surface_pressed">#FF223859</color>
+    <color name="surface_text_secondary">#FF9FB0C9</color>
+    <color name="toolbar_bg">#FF17212B</color>
 
     <color name="status_online">#FF1FC16B</color>
 
-    <color name="message_outgoing_normal">#FF305090</color>
-    <color name="message_outgoing_pressed">#FF4565A5</color>
+    <color name="message_outgoing_normal">#FF2B5278</color>
+    <color name="message_outgoing_pressed">#FF4374B8</color>
 
     <color name="bg_message_incoming_simple">@color/surface_card</color>
     <color name="bg_message_outgoing_simple">@color/message_outgoing_normal</color>
@@ -21,5 +22,5 @@
     <color name="transparent">#00000000</color>
 
     <color name="outgoing_link_color">@color/mimir_light</color>
-    <color name="secondary_button_fg">#FFD2DBE8</color>
+    <color name="secondary_button_fg">#FFD7E4F3</color>
 </resources>

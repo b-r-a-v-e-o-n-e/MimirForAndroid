@@ -38,6 +38,7 @@ object SettingsData {
     fun create(context: Context): List<SettingsAdapter.Item> {
         val sp = PreferenceManager.getDefaultSharedPreferences(context)
         return listOf(
+            SettingsAdapter.Item(R.string.ygg_wallpaper, R.string.ygg_wallpaper, R.string.ygg_wallpaper_desc, false, iconRes = R.drawable.ic_file_image_outline),
             SettingsAdapter.Item(R.string.receive_settings, R.string.receive_settings, R.string.receive_settings_desc, false, iconRes = R.drawable.ic_arrow_up_right),
             SettingsAdapter.Item(R.string.resize_big_pics, R.string.resize_big_pics, R.string.resize_big_pics_desc, false, iconRes = R.drawable.ic_file_image_outline),
             SettingsAdapter.Item(R.string.client_priority, R.string.client_priority, R.string.client_priority_desc, false, iconRes = R.drawable.ic_plus_network_outline),

@@ -2039,6 +2039,8 @@ abstract class BaseChatActivity : BaseActivity(), Toolbar.OnMenuItemClickListene
 
     override fun onResume() {
         super.onResume()
+        findViewById<View>(R.id.messages_list)?.background = ChatAppearance.drawable(this)
+        findViewById<View>(R.id.empty_view)?.background = ChatAppearance.drawable(this)
         restoreDraft()
         // Update reaction FAB visibility when resuming
         if (::recyclerView.isInitialized) {

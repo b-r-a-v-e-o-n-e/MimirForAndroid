@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Мимир</string>
+    <string name="app_name">YggChat</string>
     <string name="channel_name_service">Главный сервис</string>
     <string name="channel_description_service">Сервис связи</string>
     <string name="channel_name_messages">Сообщения</string>
@@ -82,11 +82,11 @@
     <string name="share">Поделиться</string>
     <string name="activity_not_found">Не найден нужный экран</string>
     <string name="action_about">О программе</string>
-    <string name="about_title">О Мимире</string>
+    <string name="about_title">О YggChat</string>
     <string name="links_label">Ссылки</string>
     <string name="libs_label">Использованные библиотеки</string>
     <string name="make_call">Позвонить</string>
-    <string name="mimir_call">Звонок в Mimir</string>
+    <string name="mimir_call">Звонок в YggChat</string>
     <string name="call_answer">Ответить</string>
     <string name="call_decline">Сбросить</string>
     <string name="toast_no_permission">Вы должны дать разрешение</string>
@@ -109,7 +109,7 @@
     <string name="draft_image">Изображение</string>
     <string name="draft_file">Файл</string>
     <string name="draft_attachment">Вложение</string>
-    <string name="updates_title">Обновление Мимира</string>
+    <string name="updates_title">Обновление YggChat</string>
     <string name="new_version_title">Доступна новая версия %s!</string>
     <string name="old_version_title">Сейчас установлена %s</string>
     <string name="changelogs">Изменения в этой версии:</string>
@@ -131,9 +131,9 @@
     <string name="status_connecting">Подключение…</string>
     <string name="status_ringing">Вызов…</string>
     <string name="status_error_connecting">Ошибка подключения :(</string>
-    <string name="github">GitHub проекта</string>
-    <string name="patreon">Мой Патреон</string>
-    <string name="yggdrasil_network">Сеть Иггдрасиль</string>
+    <string name="github">Профиль GitHub</string>
+    <string name="patreon">Репозиторий Android</string>
+    <string name="yggdrasil_network">Релизы</string>
     <string name="version_and_build_title">Версия: %1$s (сборка %2$d)</string>
     <string name="collect_logs">Собрать логи</string>
     <string name="logs">Журнал</string>
@@ -166,7 +166,7 @@
     <string name="video_too_short">Удерживайте дольше для записи видео</string>
     <string name="video_message">Видеосообщение</string>
     <string name="unsupported_message_title">Сообщение не поддерживается</string>
-    <string name="unsupported_message_desc">Обновите Mimir, чтобы открыть</string>
+    <string name="unsupported_message_desc">Обновите YggChat, чтобы открыть</string>
     <string name="video_permissions_required">Нужны разрешения на камеру и микрофон</string>
     <string name="resize_big_pics">Сжимать большие картинки</string>
     <string name="resize_big_pics_desc">Перед отправкой сжимать картинки, которые больше 5 мегабайт.</string>
@@ -292,7 +292,7 @@
     <string name="backup_import_success">Бэкап импортирован успешно!</string>
     <string name="backup_import_failed">Ошибка импорта бэкапа</string>
     <string name="backup_import_failed_with_error">Ошибка импорта бэкапа: %s</string>
-    <string name="backup_import_invalid_file">Это не файл бэкапа Mimir!</string>
+    <string name="backup_import_invalid_file">Это не файл бэкапа YggChat!</string>
     <string name="backup_import_warning_title">Импорт бэкапа?</string>
     <string name="backup_import_warning_message">Это перепишет все текущие данные приложения, сообщения и файлы. Это безвозвратная операция. Вы уверены, что хотите продолжить?</string>
     <string name="backup_import_sibling_title">Новое устройство или замена?</string>
@@ -435,7 +435,7 @@
     <string name="group_call_start">Начать</string>
     <string name="group_call_join">Войти</string>
     <string name="group_call_invalid_link">Неверная ссылка на приглашение в групповой звонок.</string>
-    <string name="unknown_link">Неизвестная ссылка Mimir.</string>
+    <string name="unknown_link">Неизвестная ссылка YggChat.</string>
     <string name="group_call_mute">Выкл. звук</string>
     <string name="group_call_unmute">Вкл. звук</string>
     <string name="group_call_speaker">Динамик</string>
@@ -455,10 +455,10 @@
     <string name="migration_failed_body">Ваши данные не удалось импортировать: %1$s</string>
     <string name="migration_retry">Повторить</string>
     <string name="channel_name_migration">Импорт данных</string>
-    <string name="channel_description_migration">Показывает прогресс при импорте ваших данных Mimir</string>
-    <string name="migration_notification_title">Импортируем данные Mimir…</string>
+    <string name="channel_description_migration">Показывает прогресс при импорте ваших данных YggChat</string>
+    <string name="migration_notification_title">Импортируем данные YggChat…</string>
     <string name="migration_notification_body">%1$s · %2$d %%</string>
-    <string name="introduction_welcome_title">Добро пожаловать в Mimir</string>
+    <string name="introduction_welcome_title">Добро пожаловать в YggChat</string>
     <string name="introduction_welcome_body">Обмен сообщениями напрямую между устройствами, без серверов. Никаких аккаунтов и номеров телефона. Ваши сообщения остаются на устройстве и идут напрямую контактам.</string>
     <string name="introduction_get_started">Начать</string>
     <string name="use_this_name">Использовать это имя:</string>
@@ -570,4 +570,11 @@
     <string name="quick_add_via_qr">Быстрое добавление по QR-коду</string>
     <string name="add_contact_intro">Добавьте контакт вручную или отсканируйте QR-код, чтобы заполнить данные автоматически.</string>
     <string name="contact_pubkey_hint">Вставьте публичный ключ или отсканируйте QR-код</string>
+    <string name="ygg_attribution">На основе открытого проекта Mimir (Yggdrasil).</string>
+    <string name="ygg_wallpaper">Фон чата</string>
+    <string name="ygg_wallpaper_desc">Выберите фон для всех чатов</string>
+    <string name="ygg_wallpaper_doodles">Рисунки</string>
+    <string name="ygg_wallpaper_plain">Однотонный</string>
+    <string name="ygg_wallpaper_grid">Сетка</string>
+    <string name="ygg_open_release">Открыть страницу релиза</string>
 </resources>

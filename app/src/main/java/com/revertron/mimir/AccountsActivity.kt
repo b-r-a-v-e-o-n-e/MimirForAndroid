@@ -88,7 +88,7 @@ class AccountsActivity: BaseActivity(), Toolbar.OnMenuItemClickListener {
         Thread {
             try {
                 val path = getMimir().updateAccountAvatar(accountNumber, bytes)
-                val saved = loadRoundedAvatar(this, path, 128, 8) ?: error("Stored avatar not readable")
+                val saved = loadRoundedAvatar(this, path, 128, 64) ?: error("Stored avatar not readable")
                 runOnUiThread { if (!isFinishing && !isDestroyed) {
                     findViewById<AppCompatImageView>(R.id.avatar).setImageDrawable(saved)
                     showShortSnackbar(R.string.custom_avatar_saved)
@@ -114,10 +114,8 @@ class AccountsActivity: BaseActivity(), Toolbar.OnMenuItemClickListener {
         val public = Hex.toHexString(accountInfo.pubkey).uppercase()
 
         val avatarView = findViewById<AppCompatImageView>(R.id.avatar)
-        if (accountInfo.avatar.isNotEmpty()) {
-            val avatar = loadRoundedAvatar(this, accountInfo.avatar, 128, 8)
-            avatarView.setImageDrawable(avatar)
-        }
+        avatarView.setImageDrawable(loadRoundedAvatar(this, accountInfo.avatar, 128, 64)
+            ?: createPlaceholderAvatar(this, accountInfo.name, accountInfo.pubkey, 128, 64))
         avatarView.setOnClickListener {
             gallery.launch("image/*")
         }

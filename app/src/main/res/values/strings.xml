@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Mimir</string>
+    <string name="app_name">YggChat</string>
     <string name="channel_name_service">Main service</string>
     <string name="channel_description_service">Connectivity service</string>
     <string name="channel_name_messages">Messages</string>
@@ -83,7 +83,7 @@
     <string name="share">Share</string>
     <string name="activity_not_found">Activity not found.</string>
     <string name="action_about">About</string>
-    <string name="about_title">About Mimir</string>
+    <string name="about_title">About YggChat</string>
     <string name="app_version_label" translatable="false">Version: 1.0.0 (Build 1)</string>
     <string name="links_label">Links</string>
     <string name="libs_label">Used libraries</string>
@@ -95,7 +95,7 @@
 • And others…
 </string>
     <string name="make_call">Call</string>
-    <string name="mimir_call">Mimir call</string>
+    <string name="mimir_call">YggChat call</string>
     <string name="call_answer">Answer</string>
     <string name="call_decline">Decline</string>
     <string name="toast_no_permission">You must give that permission.</string>
@@ -119,7 +119,7 @@
     <string name="draft_image">Image</string>
     <string name="draft_file">File</string>
     <string name="draft_attachment">Attachment</string>
-    <string name="updates_title">Mimir update</string>
+    <string name="updates_title">YggChat update</string>
     <string name="new_version_title">New version %s is available!</string>
     <string name="old_version_title">Current %s</string>
     <string name="changelogs">New in this version:</string>
@@ -130,13 +130,13 @@
     <string name="check_for_updates">Check for updates</string>
     <string name="already_last_version">No new version available.</string>
     <string name="error_checking_updates">Error checking for updates: %s</string>
-    <string name="channel_name_update_download">Update downloads</string>
-    <string name="channel_description_update_download">Shows progress when downloading app updates</string>
+    <string name="channel_name_update_download">YggChat update downloads</string>
+    <string name="channel_description_update_download">Shows progress when downloading YggChat app updates</string>
     <string name="downloading_update_progress">Downloading update %1$s (%2$d%%)</string>
     <string name="download_failed">Download failed</string>
     <string name="configure_peers">Configure peers</string>
     <string name="local_peer_discovery">Local peer discovery</string>
-    <string name="restart_required">Restart Mimir for changes to take effect</string>
+    <string name="restart_required">Restart YggChat for changes to take effect</string>
     <string name="use_default_peers">Use default peers</string>
     <string name="custom_peers">Custom Peers</string>
     <string name="add_peer">Add peer</string>
@@ -145,9 +145,9 @@
     <string name="status_connecting">Connecting…</string>
     <string name="status_ringing">Ringing…</string>
     <string name="status_error_connecting">Error connecting :(</string>
-    <string name="github">Mimir on GitHub</string>
-    <string name="patreon">My Patreon</string>
-    <string name="yggdrasil_network">Yggdrasil Network</string>
+    <string name="github">GitHub profile</string>
+    <string name="patreon">Android repository</string>
+    <string name="yggdrasil_network">Releases</string>
     <string name="version_and_build_title">Version: %1$s (Build %2$d)</string>
     <string name="collect_logs">Collect logs</string>
     <string name="logs">Logs</string>
@@ -166,13 +166,14 @@
     <string name="automatic_updates_checking">Automatic updates checking</string>
     <string name="automatic_updates_checking_desc">Check for updates automatically every hour.</string>
     <string name="action_about_desc"><![CDATA[Get info about app & it\'s version]]></string>
-    <string name="action_exit">Exit Mimir</string>
+    <string name="action_exit">Exit YggChat</string>
     <string name="action_exit_desc">Close the application and stop all connections</string>
-    <string name="exit_confirmation_title">Exit Mimir?</string>
+    <string name="exit_confirmation_title">Exit YggChat?</string>
     <string name="exit_confirmation_message">This will stop all connections and close the app. You will not be able to get any messages.</string>
     <string name="collect_logs_desc">Collect logcat logs to assist in fixing the bugs.</string>
     <string name="check_for_updates_desc">Check for updates right now.</string>
-    <string name="enable_domain_links">Please, enable Mimir to open links for it\'s own domain.</string>
+    <string name="update_release_notes_fallback">New release published on GitHub.</string>
+    <string name="enable_domain_links">Please, enable YggChat to open links for its own domain.</string>
     <string name="enable">Enable</string>
     <string name="voice_message_quality">Voice message quality</string>
     <string name="voice_message_quality_desc">Audio bitrate for voice recordings.</string>
@@ -185,7 +186,7 @@
     <string name="video_too_short">Hold longer to record a video</string>
     <string name="video_message">Video message</string>
     <string name="unsupported_message_title">Unsupported message</string>
-    <string name="unsupported_message_desc">Update Mimir to view it</string>
+    <string name="unsupported_message_desc">Update YggChat to view it</string>
     <string name="video_permissions_required">Camera and microphone permissions are required</string>
     <string name="resize_big_pics">Resize big images</string>
     <string name="resize_big_pics_desc">Before sending resize images bigger than 5 megabytes.</string>
@@ -317,7 +318,7 @@
     <string name="backup_import_success">Backup imported successfully!</string>
     <string name="backup_import_failed">Failed to import backup</string>
     <string name="backup_import_failed_with_error">Failed to import backup: %s</string>
-    <string name="backup_import_invalid_file">This is not a valid Mimir backup file!</string>
+    <string name="backup_import_invalid_file">This is not a valid YggChat backup file!</string>
     <string name="backup_import_warning_title">Import Backup?</string>
     <string name="backup_import_warning_message">This will overwrite all your current data, messages, and media files. This action cannot be undone. Are you sure you want to continue?</string>
     <string name="backup_import_continue">Import</string>
@@ -382,7 +383,7 @@
     <string name="file_not_found_in_storage">File not found in storage</string>
     <string name="crash_report_title">Crash Report</string>
     <string name="crash_report_description">The app crashed unexpectedly. You can share this report with the developer to help fix the issue.</string>
-    <string name="crash_report_subject">Mimir Crash Report</string>
+    <string name="crash_report_subject">YggChat Crash Report</string>
     <string name="close">Close</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
@@ -452,7 +453,7 @@
     <string name="group_call_start">Start</string>
     <string name="group_call_join">Join</string>
     <string name="group_call_invalid_link">Invalid group-call invite link.</string>
-    <string name="unknown_link">Unknown Mimir link.</string>
+    <string name="unknown_link">Unknown YggChat link.</string>
     <string name="group_call_mute">Mute</string>
     <string name="group_call_unmute">Unmute</string>
     <string name="group_call_speaker">Speaker</string>
@@ -473,10 +474,10 @@
     <string name="migration_failed_body">Your data couldn\'t be imported: %1$s</string>
     <string name="migration_retry">Retry</string>
     <string name="channel_name_migration">Data import</string>
-    <string name="channel_description_migration">Shows progress while importing your existing Mimir data</string>
-    <string name="migration_notification_title">Importing Mimir data…</string>
+    <string name="channel_description_migration">Shows progress while importing your existing YggChat data</string>
+    <string name="migration_notification_title">Importing YggChat data…</string>
     <string name="migration_notification_body">%1$s · %2$d %%</string>
-    <string name="introduction_welcome_title">Welcome to Mimir</string>
+    <string name="introduction_welcome_title">Welcome to YggChat</string>
     <string name="introduction_welcome_body">A peer-to-peer, serverless messenger. No accounts, no phone numbers. Your messages stay on your device and travel directly to your contacts.</string>
     <string name="introduction_get_started">Get started</string>
     <string name="use_this_name">Use this name:</string>
@@ -580,4 +581,11 @@
     <string name="search_chats_hint">Search chats, people or groups</string>
     <string name="quick_add_via_qr">Quick add by QR code</string>
     <string name="add_contact_intro">Add a contact manually or scan a QR code to fill the details instantly.</string>
+    <string name="ygg_attribution">Based on the open-source Mimir project (Yggdrasil).</string>
+    <string name="ygg_wallpaper">Chat wallpaper</string>
+    <string name="ygg_wallpaper_desc">Choose a background for all conversations</string>
+    <string name="ygg_wallpaper_doodles">Doodles</string>
+    <string name="ygg_wallpaper_plain">Plain</string>
+    <string name="ygg_wallpaper_grid">Grid</string>
+    <string name="ygg_open_release">Open release page</string>
 </resources>

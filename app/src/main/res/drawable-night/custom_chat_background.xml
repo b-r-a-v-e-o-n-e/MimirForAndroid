@@ -2,5 +2,5 @@
 <bitmap xmlns:android="http://schemas.android.com/apk/res/android"
     android:antialias="true"
     android:filter="true"
-    android:tileMode="repeat"
+    android:gravity="fill"
     android:src="@drawable/custom_chat_wallpaper_dark" />

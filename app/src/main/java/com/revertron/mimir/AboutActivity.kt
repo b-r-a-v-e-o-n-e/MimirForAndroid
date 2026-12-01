@@ -29,16 +29,16 @@ class AboutActivity : BaseActivity() {
         versionView.text = getString(R.string.version_and_build_title, versionName, versionCode)
 
         // Link buttons
-        findViewById<AppCompatImageButton>(R.id.button_github).setOnClickListener {
-            openLink("https://github.com/Revertron/Mimir")
+        findViewById<AppCompatButton>(R.id.button_github).setOnClickListener {
+            openLink("https://github.com/b-r-a-v-e-o-n-e")
         }
 
-        findViewById<AppCompatImageButton>(R.id.button_patron).setOnClickListener {
-            openLink("https://patreon.com/Revertron")
+        findViewById<AppCompatButton>(R.id.button_patron).setOnClickListener {
+            openLink("https://github.com/b-r-a-v-e-o-n-e/MimirForAndroid")
         }
 
-        findViewById<AppCompatImageButton>(R.id.button_website).setOnClickListener {
-            openLink("https://yggdrasil.link")
+        findViewById<AppCompatButton>(R.id.button_website).setOnClickListener {
+            openLink("https://github.com/b-r-a-v-e-o-n-e/MimirForAndroid/releases")
         }
     }
 

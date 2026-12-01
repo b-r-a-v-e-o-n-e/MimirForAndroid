@@ -34,7 +34,7 @@ class SettingsActivity : BaseActivity(), SettingsAdapter.Listener {
         val recycler = findViewById<RecyclerView>(R.id.settingsRecyclerView)
         recycler.setLayoutManager(LinearLayoutManager(this))
         recycler.setAdapter(SettingsAdapter(SettingsData.create(this), this))
-        recycler.addItemDecoration(DividerItemDecoration(baseContext, RecyclerView.VERTICAL))
+
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -70,6 +70,14 @@ class SettingsActivity : BaseActivity(), SettingsAdapter.Listener {
 
     override fun onItemClicked(id: Int) {
         when (id) {
+            R.string.ygg_wallpaper -> {
+                val choices = arrayOf(getString(R.string.ygg_wallpaper_doodles), getString(R.string.ygg_wallpaper_plain), getString(R.string.ygg_wallpaper_grid))
+                androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.ygg_wallpaper)
+                    .setSingleChoiceItems(choices, ChatAppearance.selected(this)) { dialog, which ->
+                        ChatAppearance.select(this, which)
+                        dialog.dismiss()
+                    }.setNegativeButton(R.string.cancel, null).show()
+            }
             R.string.receive_settings -> {
                 val intent = Intent(this, ReceiveSettingsActivity::class.java)
                 startActivity(intent, animFromRight.toBundle())

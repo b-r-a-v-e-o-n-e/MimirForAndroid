@@ -26,7 +26,7 @@ open class BaseActivity: AppCompatActivity() {
 
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        if ((this is MainActivity || this is BaseChatActivity) && menu.findItem(MENU_THEME_TOGGLE) == null) {
+        if (menu.findItem(MENU_THEME_TOGGLE) == null) {
             val dark = ThemePrefs.isDark(this)
             menu.add(Menu.NONE, MENU_THEME_TOGGLE, 10_000, if (dark) R.string.custom_light_theme else R.string.custom_dark_theme).apply {
                 setIcon(if (dark) R.drawable.ic_theme_sun else R.drawable.ic_theme_moon)
@@ -39,6 +39,8 @@ open class BaseActivity: AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == MENU_THEME_TOGGLE) {
             ThemePrefs.toggle(this)
+            invalidateOptionsMenu()
+            recreate()
             return true
         }
         return super.onOptionsItemSelected(item)

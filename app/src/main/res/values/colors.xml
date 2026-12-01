@@ -6,9 +6,9 @@
     <color name="gray_80_small_alpha">#40808080</color>
     <color name="gray_60">#FF44546A</color>
     <color name="gray_40">#FF263448</color>
-    <color name="teal_200">#FF03A5CA</color>
-    <color name="teal_200_small_alpha">#4003A5CA</color>
-    <color name="teal_700">#FF018786</color>
+    <color name="teal_200">#FF64B5F6</color>
+    <color name="teal_200_small_alpha">#4059B4FF</color>
+    <color name="teal_700">#FF3D94D2</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="light_gray">#FFE0E0E0</color>
@@ -16,20 +16,21 @@
     <color name="semi_gray">#FF404040</color>
     <color name="dark_gray">#FF303030</color>
 
-    <color name="surface_app_bg">#FFF4F7FB</color>
+    <color name="surface_app_bg">#FFF1F5F9</color>
     <color name="surface_card">#FFFFFFFF</color>
-    <color name="surface_card_alt">#FFECF2F9</color>
-    <color name="surface_stroke">#FFD8E0EC</color>
-    <color name="surface_pressed">#FFE8EFF8</color>
-    <color name="surface_text_secondary">#FF6F7D90</color>
-    <color name="toolbar_bg">#FF21324A</color>
+    <color name="profile_header_bg">#FF3D94D2</color>
+    <color name="surface_card_alt">#FFF0F4F8</color>
+    <color name="surface_stroke">#FFE3E9EE</color>
+    <color name="surface_pressed">#FFE6F0FD</color>
+    <color name="surface_text_secondary">#FF5E7184</color>
+    <color name="toolbar_bg">#FF397CA8</color>
 
-    <color name="mimir_dark">#FF2EC4A5</color>
-    <color name="mimir_light">#FF7DE8D0</color>
+    <color name="mimir_dark">#FF64B5F6</color>
+    <color name="mimir_light">#FFA7D8FF</color>
     <color name="status_online">#FF17B26A</color>
 
-    <color name="message_outgoing_normal">#FFD7E8FF</color>
-    <color name="message_outgoing_pressed">#FFC3DBFF</color>
+    <color name="message_outgoing_normal">#FFD8EEFF</color>
+    <color name="message_outgoing_pressed">#FFC7DEFF</color>
 
     <color name="bg_message_incoming_simple">@color/white</color>
     <color name="bg_message_outgoing_simple">@color/message_outgoing_normal</color>
@@ -39,5 +40,5 @@
     <color name="transparent">#00000000</color>
 
     <color name="outgoing_link_color">@color/black</color>
-    <color name="secondary_button_fg">#FF465467</color>
+    <color name="secondary_button_fg">#FF4F6C8C</color>
 </resources>

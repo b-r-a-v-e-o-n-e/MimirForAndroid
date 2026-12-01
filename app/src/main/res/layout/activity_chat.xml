@@ -329,10 +329,14 @@
                 android:padding="8dp"
                 android:background="@drawable/button_rounded"
                 android:contentDescription="@string/custom_emoji"
+                app:tint="@color/mimir_dark"
                 app:srcCompat="@drawable/custom_ic_emoji" />
 
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/message_edit"
+                android:background="@drawable/edit_rounded"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="40dp"
@@ -340,7 +344,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
                 android:layout_marginBottom="8dp"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:layout_gravity="top"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLines="5"
@@ -407,7 +411,7 @@
                 android:layout_marginTop="20dp"
                 android:text="0:00"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="16sp" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/video_hint"

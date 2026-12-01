@@ -74,21 +74,25 @@ class UpdateActivity: BaseActivity() {
         progressBar = findViewById(R.id.progress_bar)
         progressBar.visibility = View.GONE
 
-        val apkUrl = intent.getStringExtra("apk")!!
+        val apkUrl = intent.getStringExtra("apk") ?: UPDATE_SERVER
         downloadButton = findViewById(R.id.download_button)
+        val downloadable = apkUrl.startsWith("$UPDATE_SERVER/download/") && apkUrl.endsWith(".apk", ignoreCase = true)
+        if (!downloadable) downloadButton.setText(R.string.ygg_open_release)
         downloadButton.setOnClickListener {
+            if (!downloadable) {
+                openUrl(this@UpdateActivity, UPDATE_SERVER)
+                return@setOnClickListener
+            }
             // Start UpdateService for background download
             isServiceDownloading = true
             UpdateService.startDownload(this, apkUrl, version ?: "Unknown")
             showShortSnackbar(R.string.downloading_update)
         }
         downloadButton.setOnLongClickListener {
-            openUrl(this@UpdateActivity, apkUrl)
+            openUrl(this@UpdateActivity, if (downloadable) apkUrl else UPDATE_SERVER)
             true
         }
 
-        // Register broadcast receiver for download progress
-        registerDownloadReceiver()
     }
 
     override fun onResume() {

@@ -77,12 +77,12 @@
                 android:gravity="center_horizontal"
                 android:paddingTop="24dp"
                 android:paddingBottom="16dp"
-                android:background="?attr/colorPrimaryVariant">
+                android:background="@color/profile_header_bg">
 
                 <!-- Contact Avatar -->
                 <FrameLayout
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
+                    android:layout_width="104dp"
+                    android:layout_height="104dp"
                     android:layout_gravity="center_horizontal">
 
                     <androidx.appcompat.widget.AppCompatImageView
@@ -92,7 +92,8 @@
                         android:adjustViewBounds="true"
                         style="@style/Avatar"
                         android:clipToOutline="true"
-                        android:background="@drawable/bg_rounded"
+                        android:background="@drawable/ygg_avatar_circle"
+                        android:scaleType="centerCrop"
                         app:srcCompat="@drawable/button_rounded_white" />
                 </FrameLayout>
 
@@ -138,7 +139,7 @@
                     android:orientation="vertical"
                     android:gravity="center"
                     android:padding="12dp"
-                    android:background="@drawable/button_rounded">
+                    android:background="@drawable/contact_background">
 
                     <androidx.appcompat.widget.AppCompatImageView
                         android:layout_width="24dp"
@@ -163,7 +164,7 @@
                     android:orientation="vertical"
                     android:gravity="center"
                     android:padding="12dp"
-                    android:background="@drawable/button_rounded">
+                    android:background="@drawable/contact_background">
 
                     <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/mute_icon"
@@ -190,7 +191,7 @@
                     android:orientation="vertical"
                     android:gravity="center"
                     android:padding="12dp"
-                    android:background="@drawable/button_rounded">
+                    android:background="@drawable/contact_background">
 
                     <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/block_icon"

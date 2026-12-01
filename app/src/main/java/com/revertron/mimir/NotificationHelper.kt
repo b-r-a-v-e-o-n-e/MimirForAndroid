@@ -195,7 +195,7 @@ class NotificationHelper(private val context: Context) {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                 putExtra("version", version.toString())
                 putExtra("desc", description)
-                putExtra("apk", "$UPDATE_SERVER$apkPath")
+                putExtra("apk", if (apkPath.startsWith("http://") || apkPath.startsWith("https://")) apkPath else "$UPDATE_SERVER/$apkPath")
             }
 
             val pendingIntent = PendingIntent.getActivity(
