@@ -652,7 +652,7 @@ class GroupInfoActivity : BaseActivity(), View.OnClickListener, View.OnLongClick
         val memberName = member.nickname.ifEmpty { Hex.toHexString(member.pubkey).take(16) }
 
         // Show confirmation dialog
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(getString(R.string.ban_user_title))
             .setMessage(getString(R.string.ban_user_confirmation, memberName))
@@ -684,7 +684,7 @@ class GroupInfoActivity : BaseActivity(), View.OnClickListener, View.OnLongClick
         }
 
         // Show role selection dialog
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val roles = arrayOf(getString(R.string.role_user), getString(R.string.moderator), getString(R.string.admin))
         val currentIndex = roles.indexOf(currentRole)
 
@@ -739,7 +739,7 @@ class GroupInfoActivity : BaseActivity(), View.OnClickListener, View.OnLongClick
         command: String,
         finishImmediately: Boolean,
     ) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(titleRes)
             .setMessage(messageRes)

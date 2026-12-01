@@ -72,9 +72,6 @@ class ForwardSelectorActivity : BaseActivity(), View.OnClickListener {
             android.R.id.home -> {
                 finish()
             }
-            else -> {
-                showShortSnackbar(R.string.not_yet_implemented)
-            }
         }
 
         return super.onOptionsItemSelected(item)

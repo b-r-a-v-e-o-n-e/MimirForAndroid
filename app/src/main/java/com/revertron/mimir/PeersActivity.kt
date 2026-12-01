@@ -129,7 +129,7 @@ class PeersActivity : BaseActivity() {
     private fun showAddPeerDialog() {
         val view = LayoutInflater.from(this).inflate(R.layout.add_peer_dialog, null)
         val peerUrl = view.findViewById<AppCompatEditText>(R.id.peer_url)
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(getString(R.string.add_custom_peer))
             .setView(view)
@@ -150,7 +150,7 @@ class PeersActivity : BaseActivity() {
         val view = LayoutInflater.from(this).inflate(R.layout.add_peer_dialog, null)
         val peerUrl = view.findViewById<AppCompatEditText>(R.id.peer_url)
         peerUrl.setText(peer.url)
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(getString(R.string.edit_peer))
             .setView(view)

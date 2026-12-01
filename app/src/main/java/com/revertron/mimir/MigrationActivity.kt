@@ -114,7 +114,7 @@ class MigrationActivity : AppCompatActivity() {
 
     private fun onFailed(errorMessage: String?) {
         Log.e(TAG, "received MIGRATION_FAILED: $errorMessage")
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(R.string.migration_failed_title)
             .setMessage(getString(R.string.migration_failed_body, errorMessage ?: "unknown"))

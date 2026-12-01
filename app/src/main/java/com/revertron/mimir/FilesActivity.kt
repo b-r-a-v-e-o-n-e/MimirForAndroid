@@ -204,7 +204,7 @@ class FilesActivity : BaseActivity(), FilesAdapter.Listener {
         val selected = adapter.getSelectedItems()
         if (selected.isEmpty()) return
 
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val message = if (selected.size == 1) {
             getString(R.string.delete_file_confirm, selected.first().originalName)
         } else {

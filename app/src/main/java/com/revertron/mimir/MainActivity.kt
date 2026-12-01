@@ -456,7 +456,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
         val view = LayoutInflater.from(this).inflate(R.layout.rename_contact_dialog, null)
         val name = view.findViewById<AppCompatEditText>(R.id.contact_name)
         name.setText(contact.name)
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val builder: AlertDialog.Builder = AlertDialog.Builder(wrapper)
         builder.setTitle(getString(R.string.rename_contact))
         builder.setView(view)
@@ -574,7 +574,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun showClearContactHistoryConfirmDialog(contact: Contact) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(getString(R.string.clear_history))
             .setMessage(getString(R.string.clear_history_confirm_text))
@@ -604,7 +604,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun showRemoveContactConfirmDialog(contact: Contact) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(R.string.remove_contact_title)
             .setMessage(getString(R.string.confirm_remove_contact, contact.name))
@@ -618,7 +618,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun showClearGroupHistoryConfirmDialog(groupChat: ChatListItem.GroupChatItem) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(getString(R.string.clear_history))
             .setMessage(getString(R.string.clear_history_confirm_text))
@@ -647,7 +647,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun showLeaveGroupConfirmDialog(groupChat: ChatListItem.GroupChatItem) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(if (groupChat.isChannel) R.string.leave_channel else R.string.leave_group)
             .setMessage(R.string.confirm_leave_group)
@@ -662,7 +662,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun showDeleteGroupConfirmDialog(groupChat: ChatListItem.GroupChatItem) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(R.string.delete_group)
             .setMessage(R.string.confirm_delete_group)

@@ -162,9 +162,6 @@ class ContactActivity: BaseActivity() {
                 onBackPressed()
                 return true
             }
-            else -> {
-                showShortSnackbar(R.string.not_yet_implemented)
-            }
         }
 
         return super.onOptionsItemSelected(item)

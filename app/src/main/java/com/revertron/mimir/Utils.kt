@@ -414,7 +414,7 @@ fun loadRoundedAvatar(context: Context, fileName: String?, size: Int = 32, corne
         val raw = BitmapFactory.decodeFile(f.absolutePath) ?: return null
         val side = minOf(raw.width, raw.height)
         val cropped = Bitmap.createBitmap(raw, (raw.width - side) / 2, (raw.height - side) / 2, side, side)
-        val scaled = cropped.scale(iconSize.coerceAtLeast(1), iconSize.coerceAtLeast(1))
+        val scaled = Bitmap.createScaledBitmap(cropped, iconSize.coerceAtLeast(1), iconSize.coerceAtLeast(1), true)
         RoundedBitmapDrawableFactory.create(resources, scaled).apply {
             cornerRadius = TypedValue.applyDimension(COMPLEX_UNIT_DIP, corners.toFloat(), resources.displayMetrics)
         }
@@ -428,7 +428,7 @@ fun loadRoundedBitmap(context: Context, buffer: ByteArray, size: Int = 32, corne
     val resources = context.resources
     val iconSize = TypedValue.applyDimension(COMPLEX_UNIT_DIP, size.toFloat(), resources.displayMetrics).toInt()
     val raw = BitmapFactory.decodeByteArray(buffer, 0, buffer.size) ?: return null
-    val scaled = raw.scale(iconSize, iconSize)
+    val scaled = Bitmap.createScaledBitmap(raw, iconSize, iconSize, true)
 
     val drawable = RoundedBitmapDrawableFactory.create(resources, scaled).apply {
         cornerRadius = TypedValue.applyDimension(COMPLEX_UNIT_DIP, corners.toFloat(), resources.displayMetrics)
@@ -447,7 +447,7 @@ fun loadNotificationBitmap(context: Context, fileName: String?, sizeDp: Int = 48
     return try {
         val px = TypedValue.applyDimension(COMPLEX_UNIT_DIP, sizeDp.toFloat(), context.resources.displayMetrics).toInt()
         val raw = BitmapFactory.decodeFile(f.absolutePath) ?: return null
-        raw.scale(px, px)
+        Bitmap.createScaledBitmap(raw, px, px, true)
     } catch (e: Exception) {
         Log.e("Utils", "loadNotificationBitmap: $e")
         null
@@ -471,7 +471,7 @@ fun loadGroupMemberNotificationBitmap(context: Context, chatId: Long, fileName: 
     return try {
         val px = TypedValue.applyDimension(COMPLEX_UNIT_DIP, sizeDp.toFloat(), context.resources.displayMetrics).toInt()
         val raw = BitmapFactory.decodeFile(f.absolutePath) ?: return null
-        raw.scale(px, px)
+        Bitmap.createScaledBitmap(raw, px, px, true)
     } catch (e: Exception) {
         Log.e("Utils", "loadGroupMemberNotificationBitmap: $e")
         null
@@ -872,12 +872,12 @@ fun getMimeTypeFromFilename(filename: String): String {
 }
 
 /**
- * Saves a file to the Downloads/Mimir directory.
+ * Saves a file to the Downloads/YggChat directory.
  * Uses MediaStore API on Android 10+ and classic file path on older versions.
  *
  * @param context Android context
  * @param sourceFile The source file to save
- * @param targetName The target filename (used in Downloads/Mimir)
+ * @param targetName The target filename (used in Downloads/YggChat)
  * @param mimeType Optional MIME type, if null it will be inferred from filename
  * @return true if file was saved successfully, false otherwise
  */
@@ -891,7 +891,7 @@ fun saveFileToDownloads(context: Context, sourceFile: File, targetName: String, 
             val values = android.content.ContentValues().apply {
                 put(MediaStore.Downloads.DISPLAY_NAME, targetName)
                 put(MediaStore.Downloads.MIME_TYPE, resolvedMimeType)
-                put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/Mimir")
+                put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/YggChat")
             }
 
             val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
@@ -910,7 +910,7 @@ fun saveFileToDownloads(context: Context, sourceFile: File, targetName: String, 
         } else {
             // Android 9 and below (API 21-28): Use classic file path
             val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-            val mimirDir = File(downloadsDir, "Mimir")
+            val mimirDir = File(downloadsDir, "YggChat")
             if (!mimirDir.exists()) {
                 mimirDir.mkdirs()
             }
@@ -1016,7 +1016,7 @@ fun showQrCodeDialog(context: Context, name: String, public: String) {
     val view = LayoutInflater.from(context).inflate(R.layout.qr_code_dialog, null)
     val imageView = view.findViewById<AppCompatImageView>(R.id.image_view)
     updateQrCode(name, public, imageView)
-    val wrapper = ContextThemeWrapper(context, R.style.MimirDialog)
+    val wrapper = ContextThemeWrapper(context, R.style.YggDialog)
     AlertDialog.Builder(wrapper)
         .setTitle(context.getString(R.string.my_qr_code))
         .setView(view)

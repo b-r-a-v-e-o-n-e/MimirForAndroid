@@ -51,6 +51,8 @@
     <string name="create_channel">Създай канал</string>
     <string name="custom_light_theme">Светла тема</string>
     <string name="custom_dark_theme">Тъмна тема</string>
+    <string name="ygg_theme_mode">Тема</string>
+    <string name="ygg_theme_mode_desc">Превключване между светла и тъмна тема</string>
     <string name="ygg_wallpaper">Тапет на чата</string>
     <string name="ygg_wallpaper_desc">Избери фон за всички чатове</string>
     <string name="action_about">За YggChat</string>

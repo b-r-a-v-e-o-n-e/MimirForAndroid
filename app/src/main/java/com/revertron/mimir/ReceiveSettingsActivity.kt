@@ -78,7 +78,7 @@ class ReceiveSettingsActivity : BaseActivity(), SettingsAdapter.Listener {
         val current = preferences.getString(prefKey, defaultValue) ?: defaultValue
         val selected = values.indexOf(current).coerceAtLeast(0)
 
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(getString(titleRes))
             .setSingleChoiceItems(options, selected) { dialog, which ->
@@ -106,7 +106,7 @@ class ReceiveSettingsActivity : BaseActivity(), SettingsAdapter.Listener {
         val current = preferences.getString(SettingsData.KEY_CONTACT_REQUESTS_FROM, "everyone")
         val selected = if (current == "nobody") 1 else 0
 
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(getString(R.string.contact_requests_from))
             .setSingleChoiceItems(options, selected) { dialog, which ->

@@ -146,7 +146,7 @@ class MediatorsActivity : BaseActivity() {
     private fun confirmInvitation(mediatorPubkey: ByteArray) {
         val invitation = getMimir().getMediatorInvitations()
             .firstOrNull { it.mediatorPubkey.contentEquals(mediatorPubkey) } ?: return
-        AlertDialog.Builder(ContextThemeWrapper(this, R.style.MimirDialog))
+        AlertDialog.Builder(ContextThemeWrapper(this, R.style.YggDialog))
             .setTitle(R.string.mediator_invitation)
             .setMessage(
                 getString(
@@ -203,7 +203,7 @@ class MediatorsActivity : BaseActivity() {
         val view = LayoutInflater.from(this).inflate(R.layout.add_mediator_dialog, null)
         val pubkeyField = view.findViewById<AppCompatEditText>(R.id.mediator_pubkey)
         val nameField = view.findViewById<AppCompatEditText>(R.id.mediator_name)
-        AlertDialog.Builder(ContextThemeWrapper(this, R.style.MimirDialog))
+        AlertDialog.Builder(ContextThemeWrapper(this, R.style.YggDialog))
             .setTitle(R.string.add_mediator)
             .setView(view)
             .setIcon(R.drawable.ic_plus_network_outline)
@@ -232,7 +232,7 @@ class MediatorsActivity : BaseActivity() {
         pubkeyField.setText(Hex.toHexString(pubkey).uppercase())
         pubkeyField.isEnabled = false
         nameField.setText(currentName)
-        AlertDialog.Builder(ContextThemeWrapper(this, R.style.MimirDialog))
+        AlertDialog.Builder(ContextThemeWrapper(this, R.style.YggDialog))
             .setTitle(R.string.rename_mediator)
             .setView(view)
             .setPositiveButton(R.string.save) { _, _ ->
@@ -251,7 +251,7 @@ class MediatorsActivity : BaseActivity() {
             snack(getString(R.string.mediator_has_chats, chatCount))
             return
         }
-        AlertDialog.Builder(ContextThemeWrapper(this, R.style.MimirDialog))
+        AlertDialog.Builder(ContextThemeWrapper(this, R.style.YggDialog))
             .setTitle(R.string.menu_delete)
             .setMessage(R.string.mediator_delete_confirm)
             .setPositiveButton(R.string.menu_delete) { _, _ ->

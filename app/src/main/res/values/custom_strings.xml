@@ -8,7 +8,7 @@
     <string name="custom_emoji_limit">Message is too long</string>
     <string name="custom_scan_qr">Scan contact QR</string>
     <string name="custom_qr_image">Read QR from image</string>
-    <string name="custom_qr_invalid">No valid YggChat / Mimir contact QR found</string>
+    <string name="custom_qr_invalid">No valid YggChat contact QR found</string>
     <string name="custom_qr_review">Review the contact before adding</string>
     <string name="custom_avatar_gallery">Choose profile photo</string>
     <string name="custom_avatar_camera">Take a profile photo</string>
@@ -17,5 +17,7 @@
     <string name="custom_avatar_too_large">Photo cannot be compressed to 48 KiB</string>
     <string name="custom_dark_theme">Dark theme</string>
     <string name="custom_light_theme">Light theme</string>
+    <string name="ygg_theme_mode">Theme mode</string>
+    <string name="ygg_theme_mode_desc">Switch between light and dark theme</string>
     <string name="custom_toggle_theme">Toggle theme</string>
 </resources>

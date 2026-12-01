@@ -10,12 +10,12 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="?attr/actionBarSize"
-        android:theme="@style/MimirToolbar"
+        android:theme="@style/YggToolbar"
         android:elevation="4dp"
         app:title="@string/configure_peers"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" app:popupTheme="@style/YggPopupTheme" />
 
     <LinearLayout
         android:id="@+id/multicast_row"
@@ -43,7 +43,7 @@
             android:id="@+id/switch_multicast"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/MimirSwitch" />
+            style="@style/YggSwitch" />
 
     </LinearLayout>
 

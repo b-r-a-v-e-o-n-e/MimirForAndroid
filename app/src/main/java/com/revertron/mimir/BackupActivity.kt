@@ -163,7 +163,7 @@ class BackupActivity : BaseActivity(), SettingsAdapter.Listener {
     }
 
     private fun showProgressDialog(messageResId: Int) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val builder = AlertDialog.Builder(wrapper)
 
         // Create a simple layout with progress bar and text
@@ -290,7 +290,7 @@ class BackupActivity : BaseActivity(), SettingsAdapter.Listener {
     private fun importData(uri: Uri) {
         try {
             // Show warning dialog
-            val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+            val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
             val builder = AlertDialog.Builder(wrapper)
             builder.setTitle(R.string.backup_import_warning_title)
             builder.setMessage(R.string.backup_import_warning_message)
@@ -314,7 +314,7 @@ class BackupActivity : BaseActivity(), SettingsAdapter.Listener {
      * regenerated on every launch, so it needs no special handling.)
      */
     private fun askSiblingThenImport(uri: Uri) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(R.string.backup_import_sibling_title)
             .setMessage(R.string.backup_import_sibling_message)
@@ -444,7 +444,7 @@ class BackupActivity : BaseActivity(), SettingsAdapter.Listener {
                     showSnackbar(R.string.backup_import_success)
 
                     // Restart the app after import
-                    val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+                    val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
                     val builder = AlertDialog.Builder(wrapper)
                     builder.setTitle(R.string.backup_import_restart_title)
                     builder.setMessage(R.string.backup_import_restart_message)

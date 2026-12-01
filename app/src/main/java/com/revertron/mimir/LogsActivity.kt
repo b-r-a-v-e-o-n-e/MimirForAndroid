@@ -60,9 +60,6 @@ class LogActivity : BaseActivity() {
             R.id.action_share -> {
                 showExportDialog()
             }
-            else -> {
-                showShortSnackbar(R.string.not_yet_implemented)
-            }
         }
 
         return super.onOptionsItemSelected(item)
@@ -84,7 +81,7 @@ class LogActivity : BaseActivity() {
 
         val intervalMinutes = longArrayOf(10, 30, 60, 24 * 60)
 
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(R.string.select_log_interval)
             .setItems(intervals) { _, which ->

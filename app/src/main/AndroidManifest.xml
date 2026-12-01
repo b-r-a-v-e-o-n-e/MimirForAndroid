@@ -40,7 +40,7 @@
         android:appCategory="social"
         android:largeHeap="true"
         android:persistent="true"
-        android:theme="@style/Theme.Mimir"
+        android:theme="@style/Theme.YggChat"
         android:name=".App"
         tools:targetApi="31">
 

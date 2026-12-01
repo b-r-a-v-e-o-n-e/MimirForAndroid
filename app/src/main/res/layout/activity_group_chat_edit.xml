@@ -12,12 +12,12 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="?attr/actionBarSize"
-        android:theme="@style/MimirToolbar"
+        android:theme="@style/YggToolbar"
         android:elevation="4dp"
         app:title="@string/create_new_chat"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent" />
+        app:layout_constraintRight_toRightOf="parent" app:popupTheme="@style/YggPopupTheme" />
 
     <ScrollView
         android:layout_width="0dp"

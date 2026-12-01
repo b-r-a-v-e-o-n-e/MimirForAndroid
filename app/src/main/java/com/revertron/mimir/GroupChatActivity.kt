@@ -662,6 +662,7 @@ class GroupChatActivity : BaseChatActivity() {
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
+        if (item.itemId == BaseActivity.MENU_THEME_TOGGLE) return super.onOptionsItemSelected(item)
         return when (item.itemId) {
             R.id.add_member -> {
                 openContactSelector()
@@ -704,7 +705,7 @@ class GroupChatActivity : BaseChatActivity() {
         }
 
         // Show confirmation dialog
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(R.string.leave_group)
             .setMessage(R.string.confirm_leave_group)
@@ -725,7 +726,7 @@ class GroupChatActivity : BaseChatActivity() {
 
     private fun deleteGroup() {
         // Show confirmation dialog
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(R.string.delete_group)
             .setMessage(R.string.confirm_delete_group)
@@ -755,7 +756,7 @@ class GroupChatActivity : BaseChatActivity() {
     // Clear history functionality
 
     private fun showClearHistoryConfirmDialog() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val builder = AlertDialog.Builder(wrapper)
         builder.setTitle(getString(R.string.clear_history))
         builder.setMessage(getString(R.string.clear_history_confirm_text))

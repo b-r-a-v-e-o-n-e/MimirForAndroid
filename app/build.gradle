@@ -10,8 +10,8 @@ android {
         applicationId "com.revertron.mimir"
         minSdk 23
         targetSdk 35
-        versionCode 303009 // YggChat 0.9.0 UI package
-        versionName "3.3.9"
+        versionCode 2000000 // YggChat 2.0.0
+        versionName "2.0.0"
         // Keep all declared language resources in the APK.
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

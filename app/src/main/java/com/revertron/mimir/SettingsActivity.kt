@@ -72,6 +72,9 @@ class SettingsActivity : BaseActivity(), SettingsAdapter.Listener {
         when (id) {
             R.string.ygg_language -> LanguagePrefs.showPicker(this)
             R.string.ygg_wallpaper -> ChatAppearance.showPicker(this)
+            R.string.ygg_theme_mode -> {
+                ThemePrefs.toggle(this)
+            }
             R.string.receive_settings -> {
                 val intent = Intent(this, ReceiveSettingsActivity::class.java)
                 startActivity(intent, animFromRight.toBundle())
@@ -125,7 +128,7 @@ class SettingsActivity : BaseActivity(), SettingsAdapter.Listener {
         val current = preferences.getString(SettingsData.KEY_VOICE_QUALITY, "32000") ?: "32000"
         val selected = values.indexOf(current).coerceAtLeast(0)
 
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(getString(R.string.voice_message_quality))
             .setSingleChoiceItems(options, selected) { dialog, which ->
@@ -142,7 +145,7 @@ class SettingsActivity : BaseActivity(), SettingsAdapter.Listener {
     }
 
     private fun showPriorityDialog() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val current = preferences.getInt(SettingsData.KEY_CLIENT_PRIORITY, SettingsData.DEFAULT_CLIENT_PRIORITY)
 
         val editText = EditText(wrapper).apply {

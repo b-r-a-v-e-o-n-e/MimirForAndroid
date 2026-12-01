@@ -1485,7 +1485,7 @@ abstract class BaseChatActivity : BaseActivity(), Toolbar.OnMenuItemClickListene
                 return false
             }
 
-            val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+            val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
             val builder = AlertDialog.Builder(wrapper)
             builder.setTitle(getString(R.string.delete_file_dialog_title))
             builder.setMessage(R.string.delete_file_dialog_text)
@@ -1526,7 +1526,7 @@ abstract class BaseChatActivity : BaseActivity(), Toolbar.OnMenuItemClickListene
     }
 
     private fun showDeleteMessageConfirmDialog(messageId: Long, guid: Long) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val builder: AlertDialog.Builder = AlertDialog.Builder(wrapper)
         builder.setTitle(getString(R.string.delete_message_dialog_title))
         builder.setMessage(R.string.delete_message_dialog_text)

@@ -112,9 +112,6 @@ class SendContentActivity : BaseActivity(), View.OnClickListener {
                 val intent = Intent(this, MainActivity::class.java)
                 startActivity(intent, animFromLeft.toBundle())
             }
-            else -> {
-                showShortSnackbar(R.string.not_yet_implemented)
-            }
         }
 
         return super.onOptionsItemSelected(item)

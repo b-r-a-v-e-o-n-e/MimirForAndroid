@@ -40,7 +40,6 @@ open class BaseActivity: AppCompatActivity() {
         if (item.itemId == MENU_THEME_TOGGLE) {
             ThemePrefs.toggle(this)
             invalidateOptionsMenu()
-            recreate()
             return true
         }
         return super.onOptionsItemSelected(item)

@@ -107,7 +107,7 @@
     <string name="select_contact_to_share">Select contact</string>
     <string name="select_chat_to_forward">Select chat to forward to</string>
     <string name="message_saved_to_saved_messages">Message saved to Saved Messages</string>
-    <string name="file_saved_to_downloads">File saved to Downloads/Mimir</string>
+    <string name="file_saved_to_downloads">File saved to Downloads/YggChat</string>
     <string name="show">Show</string>
     <string name="forwarded_message">Forwarded message</string>
     <string name="add_custom_peer">Add custom peer</string>
@@ -581,7 +581,7 @@
     <string name="search_chats_hint">Search chats, people or groups</string>
     <string name="quick_add_via_qr">Quick add by QR code</string>
     <string name="add_contact_intro">Add a contact manually or scan a QR code to fill the details instantly.</string>
-    <string name="ygg_attribution">Based on the open-source Mimir project (Yggdrasil).</string>
+    <string name="ygg_attribution">Built for the Yggdrasil network.</string>
     <string name="ygg_wallpaper">Chat wallpaper</string>
     <string name="ygg_wallpaper_desc">Choose a background for all conversations</string>
     <string name="ygg_wallpaper_doodles">Doodles</string>

@@ -98,7 +98,7 @@
     <string name="select_contact_to_share">Выберите контакт</string>
     <string name="select_chat_to_forward">Выберите чат для пересылки</string>
     <string name="message_saved_to_saved_messages">Сообщение сохранено в Избранное</string>
-    <string name="file_saved_to_downloads">Файл сохранён в Загрузки/Mimir</string>
+    <string name="file_saved_to_downloads">Файл сохранён в Загрузки/YggChat</string>
     <string name="show">Показать</string>
     <string name="forwarded_message">Переслано сообщение</string>
     <string name="add_custom_peer">Добавить свой узел</string>
@@ -570,7 +570,7 @@
     <string name="quick_add_via_qr">Быстрое добавление по QR-коду</string>
     <string name="add_contact_intro">Добавьте контакт вручную или отсканируйте QR-код, чтобы заполнить данные автоматически.</string>
     <string name="contact_pubkey_hint">Вставьте публичный ключ или отсканируйте QR-код</string>
-    <string name="ygg_attribution">На основе открытого проекта Mimir (Yggdrasil).</string>
+    <string name="ygg_attribution">Для сети Yggdrasil.</string>
     <string name="ygg_wallpaper">Фон чата</string>
     <string name="ygg_wallpaper_desc">Выберите фон для всех чатов</string>
     <string name="ygg_wallpaper_doodles">Рисунки</string>

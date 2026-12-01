@@ -26,7 +26,7 @@ class AboutActivity : BaseActivity() {
         val versionView = findViewById<AppCompatTextView>(R.id.app_version)
         val versionName = BuildConfig.VERSION_NAME
         val versionCode = BuildConfig.VERSION_CODE
-        versionView.text = getString(R.string.version_and_build_title, versionName, versionCode) + "\nUI edition 0.9.0"
+        versionView.text = getString(R.string.version_and_build_title, versionName, versionCode)
 
         val donation = findViewById<android.widget.LinearLayout>(R.id.ygg_donation_buttons)
         val links = DonationLinks.configured()
@@ -73,9 +73,6 @@ class AboutActivity : BaseActivity() {
             R.id.action_get_logs -> {
                 val intent = Intent(this, LogActivity::class.java)
                 startActivity(intent, animFromRight.toBundle())
-            }
-            else -> {
-                showShortSnackbar(R.string.not_yet_implemented)
             }
         }
 

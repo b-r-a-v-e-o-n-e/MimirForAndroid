@@ -144,7 +144,7 @@ class AdvancedSettingsActivity : BaseActivity(), SettingsAdapter.Listener {
     }
 
     private fun showFixCorruptedMessagesDialog() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val progressDialog = AlertDialog.Builder(wrapper)
             .setTitle(R.string.fix_corrupted_messages)
             .setMessage(R.string.fixing_messages)
@@ -191,7 +191,7 @@ class AdvancedSettingsActivity : BaseActivity(), SettingsAdapter.Listener {
     }
 
     private fun showDeleteOrphanedMediaDialog() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val progressDialog = AlertDialog.Builder(wrapper)
             .setTitle(R.string.delete_orphaned_media)
             .setMessage(R.string.scanning_media)
@@ -272,7 +272,7 @@ class AdvancedSettingsActivity : BaseActivity(), SettingsAdapter.Listener {
     }
 
     private fun showFileServerPubkeyDialog() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val sp = PreferenceManager.getDefaultSharedPreferences(this)
         val currentKey = sp.getString(SettingsData.KEY_FILE_SERVER_PUBKEY, ConnectionService.DEFAULT_FILE_SERVER_HEX) ?: ConnectionService.DEFAULT_FILE_SERVER_HEX
 
@@ -297,7 +297,7 @@ class AdvancedSettingsActivity : BaseActivity(), SettingsAdapter.Listener {
     }
 
     private fun showCallMediatorPubkeyDialog() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val sp = PreferenceManager.getDefaultSharedPreferences(this)
         val currentKey = sp.getString(SettingsData.KEY_CALL_MEDIATOR_PUBKEY, "") ?: ""
 
@@ -325,7 +325,7 @@ class AdvancedSettingsActivity : BaseActivity(), SettingsAdapter.Listener {
     }
 
     private fun showExitConfirmation() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         AlertDialog.Builder(wrapper)
             .setTitle(R.string.exit_confirmation_title)
             .setMessage(R.string.exit_confirmation_message)

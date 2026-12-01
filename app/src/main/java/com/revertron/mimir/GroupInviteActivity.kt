@@ -224,7 +224,7 @@ class GroupInviteActivity : BaseActivity() {
     }
 
     private fun showProgressDialog(messageResId: Int) {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val builder = AlertDialog.Builder(wrapper)
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL

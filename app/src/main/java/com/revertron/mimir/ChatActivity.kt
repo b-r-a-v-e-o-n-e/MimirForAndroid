@@ -508,35 +508,12 @@ class ChatActivity : BaseChatActivity() {
                 showRemoveContactConfirmDialog()
                 return true
             }
-            else -> {
-                if (item.itemId != android.R.id.home) {
-                    showShortSnackbar(R.string.not_yet_implemented)
-                }
-            }
         }
         return super.onOptionsItemSelected(item)
     }
 
     override fun onMenuItemClick(item: MenuItem?): Boolean {
-        Log.i(TAG, "Clicked on ${item?.itemId}")
-        when (item?.itemId) {
-            R.id.contact_call -> {
-                checkAndRequestAudioPermission()
-            }
-            R.id.clear_history -> {
-                showClearHistoryConfirmDialog()
-            }
-            R.id.mute_contact -> {
-                toggleMuteContact()
-            }
-            R.id.remove_contact -> {
-                showRemoveContactConfirmDialog()
-            }
-            else -> {
-                showShortSnackbar(R.string.not_yet_implemented)
-            }
-        }
-        return true
+        return item?.let { onOptionsItemSelected(it) } ?: false
     }
 
     private fun toggleMuteContact() {
@@ -596,7 +573,7 @@ class ChatActivity : BaseChatActivity() {
     // Clear history functionality
 
     private fun showRemoveContactConfirmDialog() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val builder = AlertDialog.Builder(wrapper)
         builder.setTitle(getString(R.string.remove_contact))
         builder.setMessage(getString(R.string.remove_contact_confirm))
@@ -623,7 +600,7 @@ class ChatActivity : BaseChatActivity() {
     }
 
     private fun showClearHistoryConfirmDialog() {
-        val wrapper = ContextThemeWrapper(this, R.style.MimirDialog)
+        val wrapper = ContextThemeWrapper(this, R.style.YggDialog)
         val builder = AlertDialog.Builder(wrapper)
         builder.setTitle(getString(R.string.clear_history))
         builder.setMessage(getString(R.string.clear_history_confirm_text))

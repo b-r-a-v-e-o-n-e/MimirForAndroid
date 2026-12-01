@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:layout_marginTop="12dp"
-            style="@style/MimirOutlinedButton"
+            style="@style/YggOutlinedButton"
             android:text="@string/group_call_join" />
     </LinearLayout>
 
@@ -65,7 +65,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/inviteUsersButton"
-            style="@style/MimirOutlinedButton"
+            style="@style/YggOutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -74,7 +74,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/copyLinkButton"
-            style="@style/MimirOutlinedButton"
+            style="@style/YggOutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
