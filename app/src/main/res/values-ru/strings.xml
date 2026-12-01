@@ -577,4 +577,8 @@
     <string name="ygg_wallpaper_plain">Однотонный</string>
     <string name="ygg_wallpaper_grid">Сетка</string>
     <string name="ygg_open_release">Открыть страницу релиза</string>
+    <string name="ygg_wallpaper_circuit">Схемы</string>
+    <string name="ygg_wallpaper_orbit">Орбиты</string>
+    <string name="ygg_wallpaper_botanical">Ботаника</string>
+    <string name="ygg_wallpaper_contours">Контуры</string>
 </resources>

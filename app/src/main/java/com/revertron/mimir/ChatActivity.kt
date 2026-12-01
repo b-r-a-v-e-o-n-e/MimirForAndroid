@@ -41,6 +41,26 @@ class ChatActivity : BaseChatActivity() {
 
     private lateinit var contact: Contact
     private var isSavedMessages = false
+    private val avatarObserver by lazy {
+        ContactAvatarObserver({
+            val core = getMimir()
+            core.getContact(contact.id)?.let { contactAvatarStamp(this, it.avatar, core.getContactUpdateTime(it.pubkey)) }
+        }) { stamp ->
+            val image = loadRoundedAvatar(this, stamp.path, 36, 18)
+            contact = contact.copy(avatar = image)
+            setupAvatar(image)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!isSavedMessages) avatarObserver.start()
+    }
+    override fun onPause() {
+        if (!isSavedMessages) avatarObserver.stop()
+        super.onPause()
+    }
+
     private val messageProvider by lazy { MimirMessageProvider(getMimir(), this) }
 
     private val peerStatusReceiver = object : BroadcastReceiver() {
@@ -136,7 +156,7 @@ class ChatActivity : BaseChatActivity() {
         val avatarPic = if (isSavedMessages) {
             ContextCompat.getDrawable(this, R.drawable.ic_saved_messages)
         } else {
-            getMimir().getContact(id)?.avatar?.let { loadRoundedAvatar(this, it) }
+            getMimir().getContact(id)?.avatar?.let { loadRoundedAvatar(this, it, 36, 18) }
         }
         contact = Contact(id, pubkey, name, avatarPic)
 

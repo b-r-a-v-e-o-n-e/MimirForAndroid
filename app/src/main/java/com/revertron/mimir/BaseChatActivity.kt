@@ -217,6 +217,8 @@ abstract class BaseChatActivity : BaseActivity(), Toolbar.OnMenuItemClickListene
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(getLayoutResId())
+        window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        applyChatWallpaper()
 
         setupToolbar()
         setupReplyPanel()
@@ -2037,10 +2039,14 @@ abstract class BaseChatActivity : BaseActivity(), Toolbar.OnMenuItemClickListene
         isChatVisible = false
     }
 
-    override fun onResume() {
-        super.onResume()
+    private fun applyChatWallpaper() {
         findViewById<View>(R.id.messages_list)?.background = ChatAppearance.drawable(this)
         findViewById<View>(R.id.empty_view)?.background = ChatAppearance.drawable(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyChatWallpaper()
         restoreDraft()
         // Update reaction FAB visibility when resuming
         if (::recyclerView.isInitialized) {

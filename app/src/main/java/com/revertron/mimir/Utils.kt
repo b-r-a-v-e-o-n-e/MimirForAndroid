@@ -95,8 +95,8 @@ val KNOWN_MESSAGE_TYPES = setOf(0, 1, 2, 3, MSG_TYPE_VIDEO_MESSAGE, MSG_TYPE_REA
 /** True if [type] is a stored message type this client version cannot render. */
 fun isUnsupportedMessageType(type: Int): Boolean = type !in KNOWN_MESSAGE_TYPES
 
-const val UPDATE_SERVER = "https://github.com/b-r-a-v-e-o-n-e/MimirForAndroid/releases"
-const val UPDATE_RELEASE_API = "https://api.github.com/repos/b-r-a-v-e-o-n-e/MimirForAndroid/releases/latest"
+const val UPDATE_SERVER = "https://github.com/b-r-a-v-e-o-n-e/yggchat-android/releases"
+const val UPDATE_RELEASE_API = "https://api.github.com/repos/b-r-a-v-e-o-n-e/yggchat-android/releases/latest"
 const val IP_CACHE_DEFAULT_TTL = 900
 
 /**
@@ -396,7 +396,9 @@ fun resolveAvatarFile(context: Context, stored: String): File {
     // Bare filename (no separators) → legacy <filesDir>/avatars/ layout.
     if (!stored.contains('/') && !stored.contains('\\')) {
         val legacy = File(File(context.filesDir, "avatars"), stored)
-        if (legacy.exists()) return legacy
+        if (legacy.isFile) return legacy
+        val modern = File(File(mimirDir, "avatars"), stored)
+        if (modern.isFile) return modern
     }
     // New-style: relative to data_dir.
     return File(mimirDir, stored)
@@ -410,7 +412,9 @@ fun loadRoundedAvatar(context: Context, fileName: String?, size: Int = 32, corne
     return try {
         val iconSize = TypedValue.applyDimension(COMPLEX_UNIT_DIP, size.toFloat(), resources.displayMetrics).toInt()
         val raw = BitmapFactory.decodeFile(f.absolutePath) ?: return null
-        val scaled = raw.scale(iconSize, iconSize)
+        val side = minOf(raw.width, raw.height)
+        val cropped = Bitmap.createBitmap(raw, (raw.width - side) / 2, (raw.height - side) / 2, side, side)
+        val scaled = cropped.scale(iconSize.coerceAtLeast(1), iconSize.coerceAtLeast(1))
         RoundedBitmapDrawableFactory.create(resources, scaled).apply {
             cornerRadius = TypedValue.applyDimension(COMPLEX_UNIT_DIP, corners.toFloat(), resources.displayMetrics)
         }

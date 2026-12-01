@@ -56,9 +56,15 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     }
 
     private val handler = Handler(Looper.getMainLooper())
+    private var contactAvatarStamps = emptyMap<Long, ContactAvatarStamp>()
     private val refreshTask = object : Runnable {
         override fun run() {
             showOnlineState(App.app.online)   // update the dot color
+            try {
+                val core = getMimir()
+                val stamps = core.getContacts().associate { it.id to contactAvatarStamp(this@MainActivity, it.avatar, core.getContactUpdateTime(it.pubkey)) }
+                if (stamps != contactAvatarStamps) refreshContacts()
+            } catch (e: Exception) { Log.w(TAG, "Contact profile refresh failed", e) }
             handler.postDelayed(this, 3_000)  // schedule again in 3 s
         }
     }
@@ -92,6 +98,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
                 "ACTION_GROUP_MESSAGE_DELETED",
                 "ACTION_CONTACT_REQUEST_RECEIVED",
                 "ACTION_CONTACT_RESPONSE",
+                "ACTION_PEER_STATUS",
                 "ACTION_MEMBERS_SYNCED",
                 "ACTION_MEDIATOR_CONNECTED",
                 "ACTION_MEDIATOR_DISCONNECTED" -> refreshContacts()
@@ -168,6 +175,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
                 addAction("ACTION_GROUP_MESSAGE_DELETED")
                 addAction("ACTION_CONTACT_REQUEST_RECEIVED")
                 addAction("ACTION_CONTACT_RESPONSE")
+                addAction("ACTION_PEER_STATUS")
                 addAction("ACTION_MEMBERS_SYNCED")
                 addAction("ACTION_MEDIATOR_CONNECTED")
                 addAction("ACTION_MEDIATOR_DISCONNECTED")
@@ -706,6 +714,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     private fun getChatList(): List<ChatListItem> {
         val storage = getMimir()
         val contacts = storage.getContacts()
+        contactAvatarStamps = contacts.associate { it.id to contactAvatarStamp(this, it.avatar, storage.getContactUpdateTime(it.pubkey)) }
         val groupChats = storage.getGroupChats()
 
         val chatItems = mutableListOf<ChatListItem>()
@@ -720,7 +729,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
                 else -> getStoredMessageText(lastMessage)
             }
             val draft = storage.getDraft(CHAT_TYPE_CONTACT, contact.id)
-            val avatarDrawable = loadRoundedAvatar(this, contact.avatar.ifEmpty { null }, 48, 6)
+            val avatarDrawable = loadRoundedAvatar(this, contact.avatar.ifEmpty { null }, 52, 26)
 
             ChatListItem.ContactItem(
                 id = contact.id,
@@ -738,7 +747,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
 
         // Convert group chats to ChatListItems
         chatItems.addAll(groupChats.map { groupChat ->
-            val avatarDrawable = loadRoundedAvatar(this, groupChat.avatar.ifEmpty { null }, 48, 6)
+            val avatarDrawable = loadRoundedAvatar(this, groupChat.avatar.ifEmpty { null }, 52, 26)
                 ?: if (groupChat.isChannel) ContextCompat.getDrawable(this, R.drawable.ic_bullhorn_outline) else null
             val isOwner = myPubKey.contentEquals(groupChat.ownerPubkey)
 
@@ -803,7 +812,6 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
         val adapter = (recycler.adapter as? ContactsAdapter) ?: contactsAdapter ?: return
         contactsAdapter = adapter
         adapter.setContacts(chatList)
-        findViewById<AppCompatEditText>(R.id.search_contacts)?.text?.toString()?.let { adapter.filter(it) }
         invalidateOptionsMenu()
     }
 

@@ -70,14 +70,8 @@ class SettingsActivity : BaseActivity(), SettingsAdapter.Listener {
 
     override fun onItemClicked(id: Int) {
         when (id) {
-            R.string.ygg_wallpaper -> {
-                val choices = arrayOf(getString(R.string.ygg_wallpaper_doodles), getString(R.string.ygg_wallpaper_plain), getString(R.string.ygg_wallpaper_grid))
-                androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.ygg_wallpaper)
-                    .setSingleChoiceItems(choices, ChatAppearance.selected(this)) { dialog, which ->
-                        ChatAppearance.select(this, which)
-                        dialog.dismiss()
-                    }.setNegativeButton(R.string.cancel, null).show()
-            }
+            R.string.ygg_language -> LanguagePrefs.showPicker(this)
+            R.string.ygg_wallpaper -> ChatAppearance.showPicker(this)
             R.string.receive_settings -> {
                 val intent = Intent(this, ReceiveSettingsActivity::class.java)
                 startActivity(intent, animFromRight.toBundle())

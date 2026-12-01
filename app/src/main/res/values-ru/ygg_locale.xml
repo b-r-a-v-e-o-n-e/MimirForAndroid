@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ygg_language">Язык</string>
+    <string name="ygg_language_system">Язык системы</string>
+    <string name="ygg_language_desc">Выберите язык приложения</string>
+    <string name="ygg_author">Автор</string>
+    <string name="ygg_donate">Поддержать проект</string>
+    <string name="ygg_donate_unavailable">Ссылки для пожертвований ещё не настроены.</string>
+    <string name="ygg_wallpaper_freeform">Абстракция</string>
+    <string name="ygg_wallpaper_bold">Игривый</string>
+    <string name="ygg_wallpaper_squiggles">Завитки</string>
+    <string name="ygg_wallpaper_winter">Зима</string>
+    <string name="ygg_wallpaper_social">Общение</string>
+    <string name="ygg_wallpaper_floral">Цветы</string>
+    <string name="ygg_wallpaper_rhythm">Ритм</string>
+    <string name="ygg_wallpaper_cosmic">Космос</string>
+</resources>

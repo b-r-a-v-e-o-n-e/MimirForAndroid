@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ygg_language">Language</string>
+    <string name="ygg_language_system">System language</string>
+    <string name="ygg_language_desc">Choose the application language</string>
+    <string name="ygg_author">Author</string>
+    <string name="ygg_author_name" translatable="false">Kristo^Di^Giorgio</string>
+    <string name="ygg_author_handle" translatable="false">b-r-a-v-e-o-n-e</string>
+    <string name="ygg_donate">Donate</string>
+    <string name="ygg_donate_unavailable">Donation links have not been configured yet.</string>
+    <string name="ygg_wallpaper_freeform">Freeform</string>
+    <string name="ygg_wallpaper_bold">Playful</string>
+    <string name="ygg_wallpaper_squiggles">Squiggles</string>
+    <string name="ygg_wallpaper_winter">Winter</string>
+    <string name="ygg_wallpaper_social">Social</string>
+    <string name="ygg_wallpaper_floral">Floral</string>
+    <string name="ygg_wallpaper_rhythm">Rhythm</string>
+    <string name="ygg_wallpaper_cosmic">Cosmic</string>
+</resources>

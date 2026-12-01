@@ -23,7 +23,7 @@
     <color name="surface_stroke">#FFE3E9EE</color>
     <color name="surface_pressed">#FFE6F0FD</color>
     <color name="surface_text_secondary">#FF5E7184</color>
-    <color name="toolbar_bg">#FF397CA8</color>
+    <color name="toolbar_bg">#FF2584C6</color>
 
     <color name="mimir_dark">#FF64B5F6</color>
     <color name="mimir_light">#FFA7D8FF</color>

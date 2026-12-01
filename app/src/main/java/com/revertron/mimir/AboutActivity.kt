@@ -26,19 +26,35 @@ class AboutActivity : BaseActivity() {
         val versionView = findViewById<AppCompatTextView>(R.id.app_version)
         val versionName = BuildConfig.VERSION_NAME
         val versionCode = BuildConfig.VERSION_CODE
-        versionView.text = getString(R.string.version_and_build_title, versionName, versionCode)
+        versionView.text = getString(R.string.version_and_build_title, versionName, versionCode) + "\nUI edition 0.9.0"
 
+        val donation = findViewById<android.widget.LinearLayout>(R.id.ygg_donation_buttons)
+        val links = DonationLinks.configured()
+        if (links.isEmpty()) {
+            donation.addView(AppCompatTextView(this).apply {
+                setText(R.string.ygg_donate_unavailable)
+                setTextColor(getColor(R.color.surface_text_secondary))
+            })
+        } else {
+            links.forEach { (label, url) ->
+                donation.addView(AppCompatButton(this).apply {
+                    text = label
+                    isAllCaps = false
+                    setOnClickListener { openLink(url) }
+                })
+            }
+        }
         // Link buttons
         findViewById<AppCompatButton>(R.id.button_github).setOnClickListener {
             openLink("https://github.com/b-r-a-v-e-o-n-e")
         }
 
         findViewById<AppCompatButton>(R.id.button_patron).setOnClickListener {
-            openLink("https://github.com/b-r-a-v-e-o-n-e/MimirForAndroid")
+            openLink("https://github.com/b-r-a-v-e-o-n-e/yggchat-android")
         }
 
         findViewById<AppCompatButton>(R.id.button_website).setOnClickListener {
-            openLink("https://github.com/b-r-a-v-e-o-n-e/MimirForAndroid/releases")
+            openLink("https://github.com/b-r-a-v-e-o-n-e/yggchat-android/releases")
         }
     }
 
@@ -75,6 +91,8 @@ class AboutActivity : BaseActivity() {
     private fun openLink(url: String) {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(intent)
+        try { startActivity(intent) } catch (_: android.content.ActivityNotFoundException) {
+            showShortSnackbar(R.string.activity_not_found)
+        }
     }
 }

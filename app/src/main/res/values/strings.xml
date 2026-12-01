@@ -588,4 +588,8 @@
     <string name="ygg_wallpaper_plain">Plain</string>
     <string name="ygg_wallpaper_grid">Grid</string>
     <string name="ygg_open_release">Open release page</string>
+    <string name="ygg_wallpaper_circuit">Circuit</string>
+    <string name="ygg_wallpaper_orbit">Orbit</string>
+    <string name="ygg_wallpaper_botanical">Botanical</string>
+    <string name="ygg_wallpaper_contours">Contours</string>
 </resources>

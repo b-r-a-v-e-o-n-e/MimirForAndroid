@@ -107,7 +107,7 @@ class ContactsAdapter(
 
         holder.deliveredIcon.visibility = View.GONE
         holder.avatar.clearColorFilter()
-        holder.avatar.setImageDrawable(contact.avatar ?: createPlaceholderAvatar(context, contact.name, contact.pubkey, 48, 24))
+        holder.avatar.setImageDrawable(contact.avatar ?: createPlaceholderAvatar(context, contact.name, contact.pubkey, 52, 26))
     }
 
     private fun bindGroupChatItem(holder: ViewHolder, groupChat: ChatListItem.GroupChatItem) {
@@ -124,8 +124,8 @@ class ContactsAdapter(
                 holder.itemView.context,
                 groupChat.name,
                 groupChat.chatId.toString().toByteArray(),
-                48,
-                24
+                52,
+                26
             )
         )
     }

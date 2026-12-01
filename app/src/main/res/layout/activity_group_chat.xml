@@ -293,7 +293,7 @@
 
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/message_edit"
-                android:background="@drawable/edit_rounded"
+                android:background="@drawable/ygg_composer_field"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:layout_width="0dp"

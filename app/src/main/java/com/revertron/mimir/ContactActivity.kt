@@ -18,6 +18,24 @@ class ContactActivity: BaseActivity() {
     lateinit var name: String
     lateinit var host: String
 
+    private val avatarObserver by lazy {
+        ContactAvatarObserver({
+            val core = getMimir()
+            core.getContactByPubkey(pubkey)?.let { contactAvatarStamp(this, it.avatar, core.getContactUpdateTime(it.pubkey)) }
+        }) { stamp ->
+            val image = loadRoundedAvatar(this, stamp.path, 128, 64)
+            findViewById<AppCompatImageView>(R.id.avatar).setImageDrawable(image ?: createPlaceholderAvatar(this, name, pubkey, 128, 64))
+        }
+    }
+    override fun onResume() {
+        super.onResume()
+        if (::pubkey.isInitialized) avatarObserver.start()
+    }
+    override fun onPause() {
+        if (::pubkey.isInitialized) avatarObserver.stop()
+        super.onPause()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_contact)
