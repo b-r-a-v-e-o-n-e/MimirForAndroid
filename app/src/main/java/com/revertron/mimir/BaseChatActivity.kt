@@ -8,7 +8,6 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
-import android.graphics.PorterDuff
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.MediaRecorder
@@ -390,9 +389,8 @@ abstract class BaseChatActivity : BaseActivity(), Toolbar.OnMenuItemClickListene
             avatar.clearColorFilter()
             avatar.setImageDrawable(avatarDrawable)
         } else {
-            avatar.setImageResource(R.drawable.button_rounded_white)
-            val avatarColor = getAvatarColor(getAvatarColorSeed())
-            avatar.setColorFilter(avatarColor, PorterDuff.Mode.MULTIPLY)
+            avatar.clearColorFilter()
+            avatar.setImageDrawable(createPlaceholderAvatar(this, getChatName(), getAvatarColorSeed(), 32, 10))
         }
     }
 

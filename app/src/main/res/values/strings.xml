@@ -577,4 +577,7 @@
     <string name="group_invalid_link">Invalid group link</string>
     <string name="group_looking_up">Looking up the group…</string>
     <string name="group_lookup_failed">Could not reach the mediator to look this group up. You can still join.</string>
+    <string name="search_chats_hint">Search chats, people or groups</string>
+    <string name="quick_add_via_qr">Quick add by QR code</string>
+    <string name="add_contact_intro">Add a contact manually or scan a QR code to fill the details instantly.</string>
 </resources>

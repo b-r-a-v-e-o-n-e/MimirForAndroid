@@ -5,7 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.appcompat.widget.AppCompatImageView
 import androidx.appcompat.widget.SwitchCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.revertron.mimir.R
@@ -15,25 +17,23 @@ class SettingsAdapter(
     private val listener: Listener
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-    /* -------------------- data model -------------------- */
     data class Item(
-        val id: Int,                       // stable identifier (R.string.* or any unique Int)
+        val id: Int,
         @StringRes val titleRes: Int,
         @StringRes val descriptionRes: Int,
+        @DrawableRes val iconRes: Int,
         val isSwitch: Boolean,
         var checked: Boolean = false
     )
 
-    /* -------------------- callbacks -------------------- */
     interface Listener {
         fun onSwitchToggled(@StringRes id: Int, isChecked: Boolean)
         fun onItemClicked(@StringRes id: Int)
     }
 
-    /* -------------------- view types -------------------- */
     companion object {
         private const val TYPE_SWITCH = 0
-        private const val TYPE_PLAIN  = 1
+        private const val TYPE_PLAIN = 1
     }
 
     override fun getItemViewType(position: Int): Int =
@@ -54,17 +54,19 @@ class SettingsAdapter(
 
         when (holder) {
             is SwitchVH -> {
+                holder.icon.setImageResource(item.iconRes)
                 holder.title.text = res.getString(item.titleRes)
                 holder.description.text = res.getString(item.descriptionRes)
+                holder.switchWidget.setOnCheckedChangeListener(null)
                 holder.switchWidget.isChecked = item.checked
-
                 holder.switchWidget.setOnCheckedChangeListener { _, isChecked ->
                     item.checked = isChecked
                     listener.onSwitchToggled(item.id, isChecked)
                 }
                 holder.itemView.setOnClickListener { holder.switchWidget.isChecked = !holder.switchWidget.isChecked }
             }
-            is PlainVH  -> {
+            is PlainVH -> {
+                holder.icon.setImageResource(item.iconRes)
                 holder.title.text = res.getString(item.titleRes)
                 holder.description.text = res.getString(item.descriptionRes)
                 holder.itemView.setOnClickListener { listener.onItemClicked(item.id) }
@@ -74,14 +76,15 @@ class SettingsAdapter(
 
     override fun getItemCount(): Int = items.size
 
-    /* -------------------- ViewHolders -------------------- */
     class SwitchVH(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val icon: AppCompatImageView = itemView.findViewById(R.id.icon)
         val title: TextView = itemView.findViewById(R.id.title)
         val description: TextView = itemView.findViewById(R.id.description)
         val switchWidget: SwitchCompat = itemView.findViewById(R.id.switchWidget)
     }
 
     class PlainVH(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val icon: AppCompatImageView = itemView.findViewById(R.id.icon)
         val title: TextView = itemView.findViewById(R.id.title)
         val description: TextView = itemView.findViewById(R.id.description)
     }

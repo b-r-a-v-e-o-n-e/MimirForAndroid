@@ -13,6 +13,8 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.TrafficStats
@@ -1062,6 +1064,43 @@ fun getUtcTime(): Long {
 fun getUtcTimeMs(): Long {
     val calendar = Calendar.getInstance()
     return calendar.timeInMillis
+}
+
+fun createPlaceholderAvatar(context: Context, name: String?, seed: ByteArray, size: Int = 48, corners: Int = 16): Drawable {
+    val resources = context.resources
+    val sizePx = TypedValue.applyDimension(COMPLEX_UNIT_DIP, size.toFloat(), resources.displayMetrics).toInt()
+    val radius = TypedValue.applyDimension(COMPLEX_UNIT_DIP, corners.toFloat(), resources.displayMetrics)
+    val background = getAvatarColor(seed)
+    val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+
+    val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = background }
+    canvas.drawRoundRect(RectF(0f, 0f, sizePx.toFloat(), sizePx.toFloat()), radius, radius, bgPaint)
+
+    val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ((0x1E shl 24) or 0xFFFFFF).toInt() }
+    canvas.drawCircle(sizePx * 0.78f, sizePx * 0.22f, sizePx * 0.24f, glowPaint)
+
+    val label = buildAvatarLabel(name)
+    val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = if (isColorDark(background)) android.graphics.Color.WHITE else android.graphics.Color.BLACK
+        textAlign = Paint.Align.CENTER
+        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        textSize = sizePx * if (label.length > 1) 0.34f else 0.42f
+    }
+    val y = sizePx / 2f - (textPaint.descent() + textPaint.ascent()) / 2f
+    canvas.drawText(label, sizePx / 2f, y, textPaint)
+
+    return BitmapDrawable(resources, bitmap)
+}
+
+private fun buildAvatarLabel(name: String?): String {
+    if (name.isNullOrBlank()) return "?"
+    val parts = name.trim().split(Regex("\s+")).filter { it.isNotBlank() }
+    if (parts.isEmpty()) return "?"
+    return when {
+        parts.size >= 2 -> (parts.first().first().toString() + parts.last().first().toString()).uppercase(Locale.getDefault())
+        else -> parts.first().take(2).uppercase(Locale.getDefault())
+    }
 }
 
 fun isColorDark(color: Int): Boolean {

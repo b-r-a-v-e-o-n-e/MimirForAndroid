@@ -566,4 +566,8 @@
     <string name="system_msg_unknown">Системное событие: %1$s</string>
     <string name="system_msg_user_joined_by_link">%1$s вошёл(ла) по ссылке</string>
     <string name="group_lookup_failed">Не удалось связаться с медиатором, чтобы посмотреть группу. Войти всё равно можно.</string>
+    <string name="search_chats_hint">Поиск по чатам, людям и группам</string>
+    <string name="quick_add_via_qr">Быстрое добавление по QR-коду</string>
+    <string name="add_contact_intro">Добавьте контакт вручную или отсканируйте QR-код, чтобы заполнить данные автоматически.</string>
+    <string name="contact_pubkey_hint">Вставьте публичный ключ или отсканируйте QR-код</string>
 </resources>

@@ -4,8 +4,8 @@
     <color name="gray_AA">#FFAAAAAA</color>
     <color name="gray_80">#FF808080</color>
     <color name="gray_80_small_alpha">#40808080</color>
-    <color name="gray_60">#FF606060</color>
-    <color name="gray_40">#FF404040</color>
+    <color name="gray_60">#FF44546A</color>
+    <color name="gray_40">#FF263448</color>
     <color name="teal_200">#FF03A5CA</color>
     <color name="teal_200_small_alpha">#4003A5CA</color>
     <color name="teal_700">#FF018786</color>
@@ -15,12 +15,21 @@
     <color name="middle_gray">#FF808080</color>
     <color name="semi_gray">#FF404040</color>
     <color name="dark_gray">#FF303030</color>
-    <color name="mimir_dark">#FF49c29c</color>
-    <color name="mimir_light">#FF63fac0</color>
-    <color name="status_online">#FF108F10</color>
 
-    <color name="message_outgoing_normal">#FFA0C0FF</color>
-    <color name="message_outgoing_pressed">#FF80A0FF</color>
+    <color name="surface_app_bg">#FFF4F7FB</color>
+    <color name="surface_card">#FFFFFFFF</color>
+    <color name="surface_card_alt">#FFECF2F9</color>
+    <color name="surface_stroke">#FFD8E0EC</color>
+    <color name="surface_pressed">#FFE8EFF8</color>
+    <color name="surface_text_secondary">#FF6F7D90</color>
+    <color name="toolbar_bg">#FF21324A</color>
+
+    <color name="mimir_dark">#FF2EC4A5</color>
+    <color name="mimir_light">#FF7DE8D0</color>
+    <color name="status_online">#FF17B26A</color>
+
+    <color name="message_outgoing_normal">#FFD7E8FF</color>
+    <color name="message_outgoing_pressed">#FFC3DBFF</color>
 
     <color name="bg_message_incoming_simple">@color/white</color>
     <color name="bg_message_outgoing_simple">@color/message_outgoing_normal</color>
@@ -30,9 +39,5 @@
     <color name="transparent">#00000000</color>
 
     <color name="outgoing_link_color">@color/black</color>
-
-    <!-- Foreground colour for secondary outlined buttons (stroke + text + ripple).
-         Night variant in values-night/colors.xml is lighter so the outline stays
-         readable against a near-black surface. -->
-    <color name="secondary_button_fg">#FF505050</color>
+    <color name="secondary_button_fg">#FF465467</color>
 </resources>

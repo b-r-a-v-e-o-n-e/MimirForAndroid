@@ -34,7 +34,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -101,6 +101,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
 
     var avatarDrawable: Drawable? = null
     lateinit var myPubKey: ByteArray
+    private var contactsAdapter: ContactsAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -116,14 +117,15 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
 
         val account = getMimir().getAccount(1)
         myPubKey = account?.pubkey ?: ByteArray(0)
-        if (account != null && account.avatar.isNotEmpty()) {
-            avatarDrawable = loadRoundedAvatar(this, account.avatar)
-            if (avatarDrawable != null) {
-                toolbar.navigationIcon = avatarDrawable
-            }
+        avatarDrawable = if (account != null && account.avatar.isNotEmpty()) loadRoundedAvatar(this, account.avatar) else null
+        toolbar.navigationIcon = avatarDrawable ?: createPlaceholderAvatar(this, account?.name ?: getString(R.string.app_name), myPubKey, 34, 12)
+
+        findViewById<AppCompatEditText>(R.id.search_contacts).doAfterTextChanged {
+            contactsAdapter?.filter(it?.toString().orEmpty())
         }
-        val recycler = findViewById<RecyclerView>(R.id.contacts_list)
-        recycler.addItemDecoration(DividerItemDecoration(baseContext, RecyclerView.VERTICAL))
+        findViewById<View>(R.id.quick_qr_button).setOnClickListener {
+            startActivity(Intent(this, AddContactActivity::class.java).putExtra("launch_qr_scan", true))
+        }
     }
 
     override fun onResume() {
@@ -131,15 +133,15 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
         val account = getMimir().getAccount(1)
         avatarDrawable = loadRoundedAvatar(this, account?.avatar)
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        if (avatarDrawable != null) toolbar.navigationIcon = avatarDrawable
-        else toolbar.setNavigationIcon(R.drawable.contact_no_avatar_small)
+        toolbar.navigationIcon = avatarDrawable ?: createPlaceholderAvatar(this, account?.name ?: getString(R.string.app_name), myPubKey, 34, 12)
         val recycler = findViewById<RecyclerView>(R.id.contacts_list)
         if (recycler.adapter == null) {
             val chatList = getChatList()
-            val adapter = ContactsAdapter(chatList, this, this)
-            recycler.adapter = adapter
+            contactsAdapter = ContactsAdapter(chatList, this, this)
+            recycler.adapter = contactsAdapter
             recycler.layoutManager = LinearLayoutManager(this)
         } else {
+            contactsAdapter = recycler.adapter as? ContactsAdapter
             refreshContacts()
         }
         invalidateOptionsMenu()
@@ -198,12 +200,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     @Suppress("NAME_SHADOWING")
     @SuppressLint("NotifyDataSetChanged")
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == BaseActivity.MENU_THEME_TOGGLE) return super.onOptionsItemSelected(item)
         when (item.itemId) {
-            R.id.custom_quick_qr -> {
-                startActivity(Intent(this, AddContactActivity::class.java).putExtra("scan_qr", true), animFromRight.toBundle())
-                return true
-            }
             R.id.plus -> {
                 val intent = Intent(this, AddContactActivity::class.java)
                 startActivity(intent, animFromRight.toBundle())
@@ -796,10 +793,10 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     private fun refreshContacts() {
         val chatList = getChatList()
         val recycler = findViewById<RecyclerView>(R.id.contacts_list)
-        val adapter = recycler.adapter as ContactsAdapter
+        val adapter = (recycler.adapter as? ContactsAdapter) ?: contactsAdapter ?: return
+        contactsAdapter = adapter
         adapter.setContacts(chatList)
-        // The contact-requests toolbar item is gated on the request count, so
-        // it has to be re-evaluated when a request arrives while we're open.
+        findViewById<AppCompatEditText>(R.id.search_contacts)?.text?.toString()?.let { adapter.filter(it) }
         invalidateOptionsMenu()
     }
 

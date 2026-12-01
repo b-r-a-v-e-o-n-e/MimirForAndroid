@@ -2,38 +2,53 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:paddingVertical="12dp"
-    android:paddingHorizontal="16dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/contact_background">
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="4dp"
+    android:background="@drawable/contact_background"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="14dp">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/icon"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:alpha="0.85"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:src="@drawable/ic_settings" />
 
     <TextView
         android:id="@+id/title"
-        android:textAppearance="?attr/textAppearanceListItem"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        tools:text="@string/automatic_updates_checking"
+        android:layout_marginStart="14dp"
+        android:textAppearance="?attr/textAppearanceListItem"
+        android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/switchWidget" />
+        app:layout_constraintStart_toEndOf="@id/icon"
+        app:layout_constraintEnd_toStartOf="@id/switchWidget"
+        tools:text="@string/automatic_updates_checking" />
 
     <TextView
         android:id="@+id/description"
-        android:textAppearance="?attr/textAppearanceListItemSecondary"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        tools:text="@string/automatic_updates_checking_desc"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="3dp"
+        android:textAppearance="?attr/textAppearanceListItemSecondary"
         app:layout_constraintTop_toBottomOf="@id/title"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/switchWidget"/>
+        app:layout_constraintStart_toEndOf="@id/icon"
+        app:layout_constraintEnd_toStartOf="@id/switchWidget"
+        tools:text="@string/automatic_updates_checking_desc" />
 
     <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/switchWidget"
+        style="@style/MimirSwitch"
         android:layout_width="wrap_content"
         android:layout_height="32dp"
-        style="@style/MimirSwitch"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>

@@ -20,26 +20,10 @@ object SettingsData {
     const val KEY_CLIENT_PRIORITY = "client-priority"
     const val DEFAULT_CLIENT_PRIORITY = 1
 
-    // Auto-download size caps in bytes, stored as strings because the radio
-    // dialog persists its option values verbatim. "0" = never, "-1" = always,
-    // positive = download only files up to that size. Strangers default to
-    // never; contacts and groups to 10 MB.
-    //
-    // 10 MB rather than 5: a 60 s video message is the largest thing a contact
-    // can routinely send, and it lands near 5 MB — close enough to a 5 MB cap
-    // that a long take could silently fall back to a download button, which is
-    // the exact complaint this all started from. These only apply to users who
-    // never opened the dialog: a selection persists its own key, and
-    // getString() falls back to the default only when the key is absent, so
-    // changing them cannot override anyone's explicit choice.
     const val DEFAULT_AUTO_DOWNLOAD_CONTACTS = "10485760"
     const val DEFAULT_AUTO_DOWNLOAD_OTHERS = "0"
     const val DEFAULT_AUTO_DOWNLOAD_GROUPS = "10485760"
 
-    /**
-     * The three auto-download caps in bytes, ordered as
-     * `MimirApp.setAutoDownload(contacts, others, groups)` takes them.
-     */
     fun autoDownloadCaps(context: Context): Triple<Long, Long, Long> {
         val sp = PreferenceManager.getDefaultSharedPreferences(context)
         fun cap(key: String, default: String) =
@@ -53,131 +37,27 @@ object SettingsData {
 
     fun create(context: Context): List<SettingsAdapter.Item> {
         val sp = PreferenceManager.getDefaultSharedPreferences(context)
-
         return listOf(
-            SettingsAdapter.Item(
-                id = R.string.receive_settings,
-                titleRes = R.string.receive_settings,
-                descriptionRes = R.string.receive_settings_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.resize_big_pics,
-                titleRes = R.string.resize_big_pics,
-                descriptionRes = R.string.resize_big_pics_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.client_priority,
-                titleRes = R.string.client_priority,
-                descriptionRes = R.string.client_priority_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.voice_message_quality,
-                titleRes = R.string.voice_message_quality,
-                descriptionRes = R.string.voice_message_quality_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.message_font_size,
-                titleRes = R.string.message_font_size,
-                descriptionRes = R.string.message_font_size_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.backup_and_restore,
-                titleRes = R.string.backup_and_restore,
-                descriptionRes = R.string.backup_and_restore_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.manage_files,
-                titleRes = R.string.manage_files,
-                descriptionRes = R.string.manage_files_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.automatic_updates_checking,
-                titleRes = R.string.automatic_updates_checking,
-                descriptionRes = R.string.automatic_updates_checking_desc,
-                isSwitch = true,
-                checked = sp.getBoolean(KEY_AUTO_UPDATES, true)
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.check_for_updates,
-                titleRes = R.string.check_for_updates,
-                descriptionRes = R.string.check_for_updates_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.advanced,
-                titleRes = R.string.advanced,
-                descriptionRes = R.string.advanced_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.action_about,
-                titleRes = R.string.action_about,
-                descriptionRes = R.string.action_about_desc,
-                isSwitch = false,
-                checked = false
-            )
+            SettingsAdapter.Item(R.string.receive_settings, R.string.receive_settings, R.string.receive_settings_desc, R.drawable.ic_arrow_up_right, false),
+            SettingsAdapter.Item(R.string.resize_big_pics, R.string.resize_big_pics, R.string.resize_big_pics_desc, R.drawable.ic_file_image_outline, false),
+            SettingsAdapter.Item(R.string.client_priority, R.string.client_priority, R.string.client_priority_desc, R.drawable.ic_plus_network_outline, false),
+            SettingsAdapter.Item(R.string.voice_message_quality, R.string.voice_message_quality, R.string.voice_message_quality_desc, R.drawable.ic_microphone_outline, false),
+            SettingsAdapter.Item(R.string.message_font_size, R.string.message_font_size, R.string.message_font_size_desc, R.drawable.ic_book_edit_outline, false),
+            SettingsAdapter.Item(R.string.backup_and_restore, R.string.backup_and_restore, R.string.backup_and_restore_desc, R.drawable.ic_folder_download_outline, false),
+            SettingsAdapter.Item(R.string.manage_files, R.string.manage_files, R.string.manage_files_desc, R.drawable.ic_file_document_outline, false),
+            SettingsAdapter.Item(R.string.automatic_updates_checking, R.string.automatic_updates_checking, R.string.automatic_updates_checking_desc, R.drawable.ic_alert_circle, true, sp.getBoolean(KEY_AUTO_UPDATES, true)),
+            SettingsAdapter.Item(R.string.check_for_updates, R.string.check_for_updates, R.string.check_for_updates_desc, R.drawable.ic_plus_network_outline, false),
+            SettingsAdapter.Item(R.string.advanced, R.string.advanced, R.string.advanced_desc, R.drawable.ic_settings, false),
+            SettingsAdapter.Item(R.string.action_about, R.string.action_about, R.string.action_about_desc, R.drawable.ic_info_outline, false)
         )
     }
 
     fun createReceiveSettings(context: Context): List<SettingsAdapter.Item> {
         return listOf(
-            SettingsAdapter.Item(
-                id = R.string.contact_requests_from,
-                titleRes = R.string.contact_requests_from,
-                descriptionRes = R.string.contact_requests_from_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.auto_download_contacts,
-                titleRes = R.string.auto_download_contacts,
-                descriptionRes = R.string.auto_download_contacts_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.auto_download_others,
-                titleRes = R.string.auto_download_others,
-                descriptionRes = R.string.auto_download_others_desc,
-                isSwitch = false,
-                checked = false
-            ),
-
-            SettingsAdapter.Item(
-                id = R.string.auto_download_groups,
-                titleRes = R.string.auto_download_groups,
-                descriptionRes = R.string.auto_download_groups_desc,
-                isSwitch = false,
-                checked = false
-            )
+            SettingsAdapter.Item(R.string.contact_requests_from, R.string.contact_requests_from, R.string.contact_requests_from_desc, R.drawable.ic_account_question_outline, false),
+            SettingsAdapter.Item(R.string.auto_download_contacts, R.string.auto_download_contacts, R.string.auto_download_contacts_desc, R.drawable.ic_folder_download_outline, false),
+            SettingsAdapter.Item(R.string.auto_download_others, R.string.auto_download_others, R.string.auto_download_others_desc, R.drawable.ic_contact_add, false),
+            SettingsAdapter.Item(R.string.auto_download_groups, R.string.auto_download_groups, R.string.auto_download_groups_desc, R.drawable.ic_account_multiple_outline, false),
         )
     }
 }

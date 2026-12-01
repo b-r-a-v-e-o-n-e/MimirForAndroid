@@ -54,16 +54,20 @@ class AddContactActivity : BaseActivity() {
         intent.getStringExtra("pubkey")?.let { pubkeyField.setText(it) }
         intent.getStringExtra("name")?.let { nameField.setText(it) }
 
-        findViewById<MaterialButton>(R.id.custom_scan_qr).setOnClickListener {
+        val launchScanner = {
             try {
                 scanQr.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                    .setPrompt(getString(R.string.custom_scan_qr)).setBeepEnabled(false).setCaptureActivity(PortraitQrCaptureActivity::class.java).setOrientationLocked(true))
+                    .setPrompt(getString(R.string.custom_scan_qr)).setBeepEnabled(false).setOrientationLocked(true))
             } catch (e: Exception) { showSnackbar(R.string.custom_qr_invalid) }
         }
-        findViewById<MaterialButton>(R.id.custom_qr_image).setOnClickListener { pickQr.launch("image/*") }
-        if (savedInstanceState == null && intent.getBooleanExtra("scan_qr", false)) {
-            findViewById<MaterialButton>(R.id.custom_scan_qr).performClick()
+        if (intent.getBooleanExtra("launch_qr_scan", false) && savedInstanceState == null) {
+            launchScanner()
         }
+
+        findViewById<MaterialButton>(R.id.custom_scan_qr).setOnClickListener {
+            launchScanner()
+        }
+        findViewById<MaterialButton>(R.id.custom_qr_image).setOnClickListener { pickQr.launch("image/*") }
 
         findViewById<MaterialButton>(R.id.btn_add).setOnClickListener {
             val name = nameField.text.toString().trim()
