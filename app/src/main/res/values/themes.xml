@@ -117,7 +117,6 @@
 
     <style name="YggPopupMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
         <item name="android:popupBackground">@drawable/popup_menu_background</item>
-        <item name="popupBackground">@drawable/popup_menu_background</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:itemTextAppearance">@style/YggPopupMenu.Text</item>
     </style>
