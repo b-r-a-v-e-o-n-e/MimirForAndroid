@@ -121,7 +121,7 @@
                 android:layout_height="80dp"
                 android:layout_margin="32dp"
                 android:src="@drawable/ic_microphone_off"
-                android:background="@drawable/ic_launcher_background" />
+                android:background="@drawable/call_control_background" />
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/speakerphone_button"
@@ -129,7 +129,7 @@
                 android:layout_height="80dp"
                 android:layout_marginTop="0dp"
                 android:src="@drawable/ic_volume_high"
-                android:background="@drawable/ic_launcher_background" />
+                android:background="@drawable/call_control_background" />
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/phone_hangup"

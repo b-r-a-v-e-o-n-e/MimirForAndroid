@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.revertron.mimir.ui.ContactRequestsAdapter
 import uniffi.mimir.StoredContactRequest
+import java.io.IOException
 
 class ContactRequestsActivity : BaseActivity(), ContactRequestsAdapter.Listener {
 
@@ -41,6 +42,7 @@ class ContactRequestsActivity : BaseActivity(), ContactRequestsAdapter.Listener 
     override fun onAccept(request: StoredContactRequest) {
         val storage = getMimir()
         storage.acceptContactRequest(request.id)
+        tryAdoptRequestAvatar(storage, request)
         NotificationHelper.cancelContactRequestNotification(this, request.id)
 
         // Send acceptance response to the peer via ConnectionService
@@ -67,6 +69,20 @@ class ContactRequestsActivity : BaseActivity(), ContactRequestsAdapter.Listener 
 
         showShortSnackbar(R.string.contact_request_declined)
         refreshRequests()
+    }
+
+
+    private fun tryAdoptRequestAvatar(storage: uniffi.mimir.MimirApp, request: StoredContactRequest) {
+        if (request.avatar.isBlank()) return
+        runCatching {
+            val contactId = storage.getContactId(request.pubkey)
+            if (contactId <= 0) return
+            val contact = storage.getContact(contactId) ?: return
+            if (contact.avatar.isNotBlank()) return
+            val file = resolveAvatarFile(this, request.avatar)
+            if (!file.isFile) return
+            storage.updateContactAvatar(contactId, file.readBytes())
+        }.onFailure { if (it !is IOException) it.printStackTrace() }
     }
 
     private fun refreshRequests() {

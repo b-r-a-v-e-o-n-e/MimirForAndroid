@@ -39,6 +39,8 @@
         <item name="editTextStyle">@style/EditTextStyle</item>
         <!--<item name="toolbarStyle">@style/MimirToolbar</item>-->
         <item name="actionOverflowButtonStyle">@style/MimirToolbarOverflowStyle</item>
+        <item name="popupMenuStyle">@style/YggPopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/YggPopupMenu</item>
     </style>
 
     <style name="MimirDialog" parent="Theme.AppCompat.Dialog.Alert">

@@ -100,7 +100,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:src="@drawable/ic_microphone_outline"
-            android:background="@drawable/ic_launcher_background"
+            android:background="@drawable/call_control_background"
             android:contentDescription="@string/group_call_mute" />
 
         <androidx.appcompat.widget.AppCompatImageButton
@@ -110,7 +110,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:src="@drawable/ic_volume_high"
-            android:background="@drawable/ic_launcher_background"
+            android:background="@drawable/call_control_background"
             android:contentDescription="@string/group_call_speaker" />
 
         <androidx.appcompat.widget.AppCompatImageButton
