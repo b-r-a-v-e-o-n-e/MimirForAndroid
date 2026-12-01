@@ -1,4 +1,4 @@
-name: Mimir Android CI
+name: YggChat Android CI
 
 on:
   workflow_dispatch:
@@ -146,7 +146,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v6
         with:
-          name: Mimir-Android-debug
+          name: YggChat-Android-debug
           path: app/build/outputs/apk/debug/**/*.apk
           if-no-files-found: error
       - name: Finalize diagnostic report
@@ -166,7 +166,7 @@ jobs:
           report="$RUNNER_TEMP/mimir-ci-report"
           mkdir -p "$report"
           {
-            echo "Mimir Android CI 0.3 - step outcomes"
+            echo "YggChat Android CI 0.3 - step outcomes"
             for step in CHECKOUT JAVA ANDROID_SDK INSPECT SIGNING BUILD VERIFY TESTS APK_UPLOAD; do
               printf '%s: %s\n' "$step" "${!step:-not-run}"
             done
@@ -179,6 +179,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: Mimir-Android-diagnostics
+          name: YggChat-Android-diagnostics
           path: ${{ runner.temp }}/mimir-ci-report/
           if-no-files-found: error
