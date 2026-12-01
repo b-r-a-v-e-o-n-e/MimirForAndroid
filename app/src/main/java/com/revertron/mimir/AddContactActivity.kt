@@ -57,10 +57,10 @@ class AddContactActivity : BaseActivity() {
         val launchScanner = {
             try {
                 scanQr.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                    .setPrompt(getString(R.string.custom_scan_qr)).setBeepEnabled(false).setOrientationLocked(true))
+                    .setPrompt(getString(R.string.custom_scan_qr)).setBeepEnabled(false).setCaptureActivity(PortraitQrCaptureActivity::class.java).setOrientationLocked(true))
             } catch (e: Exception) { showSnackbar(R.string.custom_qr_invalid) }
         }
-        if (intent.getBooleanExtra("launch_qr_scan", false) && savedInstanceState == null) {
+        if (savedInstanceState == null && (intent.getBooleanExtra("launch_qr_scan", false) || intent.getBooleanExtra("scan_qr", false))) {
             launchScanner()
         }
 

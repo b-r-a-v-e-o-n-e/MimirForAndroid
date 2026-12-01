@@ -38,26 +38,26 @@ object SettingsData {
     fun create(context: Context): List<SettingsAdapter.Item> {
         val sp = PreferenceManager.getDefaultSharedPreferences(context)
         return listOf(
-            SettingsAdapter.Item(R.string.receive_settings, R.string.receive_settings, R.string.receive_settings_desc, R.drawable.ic_arrow_up_right, false),
-            SettingsAdapter.Item(R.string.resize_big_pics, R.string.resize_big_pics, R.string.resize_big_pics_desc, R.drawable.ic_file_image_outline, false),
-            SettingsAdapter.Item(R.string.client_priority, R.string.client_priority, R.string.client_priority_desc, R.drawable.ic_plus_network_outline, false),
-            SettingsAdapter.Item(R.string.voice_message_quality, R.string.voice_message_quality, R.string.voice_message_quality_desc, R.drawable.ic_microphone_outline, false),
-            SettingsAdapter.Item(R.string.message_font_size, R.string.message_font_size, R.string.message_font_size_desc, R.drawable.ic_book_edit_outline, false),
-            SettingsAdapter.Item(R.string.backup_and_restore, R.string.backup_and_restore, R.string.backup_and_restore_desc, R.drawable.ic_folder_download_outline, false),
-            SettingsAdapter.Item(R.string.manage_files, R.string.manage_files, R.string.manage_files_desc, R.drawable.ic_file_document_outline, false),
-            SettingsAdapter.Item(R.string.automatic_updates_checking, R.string.automatic_updates_checking, R.string.automatic_updates_checking_desc, R.drawable.ic_alert_circle, true, sp.getBoolean(KEY_AUTO_UPDATES, true)),
-            SettingsAdapter.Item(R.string.check_for_updates, R.string.check_for_updates, R.string.check_for_updates_desc, R.drawable.ic_plus_network_outline, false),
-            SettingsAdapter.Item(R.string.advanced, R.string.advanced, R.string.advanced_desc, R.drawable.ic_settings, false),
-            SettingsAdapter.Item(R.string.action_about, R.string.action_about, R.string.action_about_desc, R.drawable.ic_info_outline, false)
+            SettingsAdapter.Item(R.string.receive_settings, R.string.receive_settings, R.string.receive_settings_desc, false, iconRes = R.drawable.ic_arrow_up_right),
+            SettingsAdapter.Item(R.string.resize_big_pics, R.string.resize_big_pics, R.string.resize_big_pics_desc, false, iconRes = R.drawable.ic_file_image_outline),
+            SettingsAdapter.Item(R.string.client_priority, R.string.client_priority, R.string.client_priority_desc, false, iconRes = R.drawable.ic_plus_network_outline),
+            SettingsAdapter.Item(R.string.voice_message_quality, R.string.voice_message_quality, R.string.voice_message_quality_desc, false, iconRes = R.drawable.ic_microphone_outline),
+            SettingsAdapter.Item(R.string.message_font_size, R.string.message_font_size, R.string.message_font_size_desc, false, iconRes = R.drawable.ic_book_edit_outline),
+            SettingsAdapter.Item(R.string.backup_and_restore, R.string.backup_and_restore, R.string.backup_and_restore_desc, false, iconRes = R.drawable.ic_folder_download_outline),
+            SettingsAdapter.Item(R.string.manage_files, R.string.manage_files, R.string.manage_files_desc, false, iconRes = R.drawable.ic_file_document_outline),
+            SettingsAdapter.Item(R.string.automatic_updates_checking, R.string.automatic_updates_checking, R.string.automatic_updates_checking_desc, true, sp.getBoolean(KEY_AUTO_UPDATES, true), iconRes = R.drawable.ic_alert_circle),
+            SettingsAdapter.Item(R.string.check_for_updates, R.string.check_for_updates, R.string.check_for_updates_desc, false, iconRes = R.drawable.ic_plus_network_outline),
+            SettingsAdapter.Item(R.string.advanced, R.string.advanced, R.string.advanced_desc, false, iconRes = R.drawable.ic_settings),
+            SettingsAdapter.Item(R.string.action_about, R.string.action_about, R.string.action_about_desc, false, iconRes = R.drawable.ic_info_outline)
         )
     }
 
     fun createReceiveSettings(context: Context): List<SettingsAdapter.Item> {
         return listOf(
-            SettingsAdapter.Item(R.string.contact_requests_from, R.string.contact_requests_from, R.string.contact_requests_from_desc, R.drawable.ic_account_question_outline, false),
-            SettingsAdapter.Item(R.string.auto_download_contacts, R.string.auto_download_contacts, R.string.auto_download_contacts_desc, R.drawable.ic_folder_download_outline, false),
-            SettingsAdapter.Item(R.string.auto_download_others, R.string.auto_download_others, R.string.auto_download_others_desc, R.drawable.ic_contact_add, false),
-            SettingsAdapter.Item(R.string.auto_download_groups, R.string.auto_download_groups, R.string.auto_download_groups_desc, R.drawable.ic_account_multiple_outline, false),
+            SettingsAdapter.Item(R.string.contact_requests_from, R.string.contact_requests_from, R.string.contact_requests_from_desc, false, iconRes = R.drawable.ic_account_question_outline),
+            SettingsAdapter.Item(R.string.auto_download_contacts, R.string.auto_download_contacts, R.string.auto_download_contacts_desc, false, iconRes = R.drawable.ic_folder_download_outline),
+            SettingsAdapter.Item(R.string.auto_download_others, R.string.auto_download_others, R.string.auto_download_others_desc, false, iconRes = R.drawable.ic_contact_add),
+            SettingsAdapter.Item(R.string.auto_download_groups, R.string.auto_download_groups, R.string.auto_download_groups_desc, false, iconRes = R.drawable.ic_account_multiple_outline),
         )
     }
 }

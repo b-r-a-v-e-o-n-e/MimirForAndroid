@@ -152,6 +152,7 @@
                         android:minHeight="54dp"
                         android:text="@string/add_and_send_request"
                         android:textAllCaps="false"
+                        android:textColor="@color/black"
                         app:backgroundTint="@color/mimir_dark"
                         app:cornerRadius="18dp"
                         app:icon="@drawable/ic_contact_add"

@@ -131,6 +131,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     override fun onResume() {
         super.onResume()
         val account = getMimir().getAccount(1)
+        myPubKey = account?.pubkey ?: ByteArray(0)
         avatarDrawable = loadRoundedAvatar(this, account?.avatar)
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         toolbar.navigationIcon = avatarDrawable ?: createPlaceholderAvatar(this, account?.name ?: getString(R.string.app_name), myPubKey, 34, 12)
@@ -139,6 +140,7 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
             val chatList = getChatList()
             contactsAdapter = ContactsAdapter(chatList, this, this)
             recycler.adapter = contactsAdapter
+            contactsAdapter?.filter(findViewById<AppCompatEditText>(R.id.search_contacts).text.toString())
             recycler.layoutManager = LinearLayoutManager(this)
         } else {
             contactsAdapter = recycler.adapter as? ContactsAdapter
@@ -200,7 +202,12 @@ class MainActivity : BaseActivity(), View.OnClickListener, View.OnLongClickListe
     @Suppress("NAME_SHADOWING")
     @SuppressLint("NotifyDataSetChanged")
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == BaseActivity.MENU_THEME_TOGGLE) return super.onOptionsItemSelected(item)
         when (item.itemId) {
+            R.id.custom_quick_qr -> {
+                startActivity(Intent(this, AddContactActivity::class.java).putExtra("scan_qr", true), animFromRight.toBundle())
+                return true
+            }
             R.id.plus -> {
                 val intent = Intent(this, AddContactActivity::class.java)
                 startActivity(intent, animFromRight.toBundle())

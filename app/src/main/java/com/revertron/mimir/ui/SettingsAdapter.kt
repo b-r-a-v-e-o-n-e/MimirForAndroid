@@ -21,9 +21,9 @@ class SettingsAdapter(
         val id: Int,
         @StringRes val titleRes: Int,
         @StringRes val descriptionRes: Int,
-        @DrawableRes val iconRes: Int,
         val isSwitch: Boolean,
-        var checked: Boolean = false
+        var checked: Boolean = false,
+        @DrawableRes val iconRes: Int = R.drawable.ic_settings
     )
 
     interface Listener {

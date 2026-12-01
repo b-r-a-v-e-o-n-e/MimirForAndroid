@@ -11,7 +11,6 @@ import android.view.ViewGroup
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.recyclerview.widget.RecyclerView
-import com.revertron.mimir.ui.ChatListItem
 import com.revertron.mimir.R
 import com.revertron.mimir.createPlaceholderAvatar
 import uniffi.mimir.StoredDraft
@@ -107,6 +106,7 @@ class ContactsAdapter(
         }
 
         holder.deliveredIcon.visibility = View.GONE
+        holder.avatar.clearColorFilter()
         holder.avatar.setImageDrawable(contact.avatar ?: createPlaceholderAvatar(context, contact.name, contact.pubkey, 48, 16))
     }
 
@@ -118,6 +118,7 @@ class ContactsAdapter(
             groupChat.lastMessageText ?: groupChat.description
         }
         holder.deliveredIcon.visibility = View.GONE
+        holder.avatar.clearColorFilter()
         holder.avatar.setImageDrawable(
             groupChat.avatar ?: createPlaceholderAvatar(
                 holder.itemView.context,
@@ -137,6 +138,7 @@ class ContactsAdapter(
         } else {
             savedMessages.lastMessageText ?: ""
         }
+        holder.avatar.clearColorFilter()
         holder.avatar.setImageDrawable(savedMessages.avatar)
     }
 

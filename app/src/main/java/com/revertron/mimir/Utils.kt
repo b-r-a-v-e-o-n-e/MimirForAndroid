@@ -64,7 +64,6 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.Random
-import kotlin.math.abs
 import kotlin.math.min
 
 const val PICTURE_MAX_SIZE = 5 * 1024 * 1024
@@ -1095,12 +1094,10 @@ fun createPlaceholderAvatar(context: Context, name: String?, seed: ByteArray, si
 
 private fun buildAvatarLabel(name: String?): String {
     if (name.isNullOrBlank()) return "?"
-    val parts = name.trim().split(Regex("\s+")).filter { it.isNotBlank() }
+    val parts = name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
     if (parts.isEmpty()) return "?"
-    return when {
-        parts.size >= 2 -> (parts.first().first().toString() + parts.last().first().toString()).uppercase(Locale.getDefault())
-        else -> parts.first().take(2).uppercase(Locale.getDefault())
-    }
+    fun prefix(word: String, count: Int): String = word.substring(0, word.offsetByCodePoints(0, minOf(count, word.codePointCount(0, word.length))))
+    return (if (parts.size >= 2) prefix(parts.first(), 1) + prefix(parts.last(), 1) else prefix(parts.first(), 2)).uppercase(Locale.getDefault())
 }
 
 fun isColorDark(color: Int): Boolean {
@@ -1113,7 +1110,7 @@ fun isColorDark(color: Int): Boolean {
 
 fun getAvatarColor(pubkey: ByteArray): Int {
     val hashCode = pubkey.contentHashCode()
-    return lightColors[abs(hashCode) % lightColors.size].toInt()
+    return lightColors[((hashCode % lightColors.size) + lightColors.size) % lightColors.size].toInt()
 }
 
 private val darkColors = arrayOf(
